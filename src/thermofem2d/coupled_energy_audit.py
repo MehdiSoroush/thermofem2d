@@ -42,7 +42,7 @@ def audit_coupled_energy(system, result, *, thermal_case='reference', feedback=T
     The energy is a positive quadratic *perturbation* measure, not the
     calorimetric sensible heat or a statement of thermodynamic equilibrium.
     Its step balance includes the thermal backward-Euler damping and a finite
-    coupling quadrature term, neither of which should be silently omitted.
+    coupling quadrature term, both of which enter the discrete energy identity.
     Boundary thermal work is reconstructed from the *full* thermal residual.
     """
     if not feedback:
@@ -117,8 +117,8 @@ def audit_coupled_energy(system, result, *, thermal_case='reference', feedback=T
               float(np.max(abs(w_bound))),float(np.max(abs(d_cond))))
     # Local energy-equivalent adiabatic temperature tendency from mechanical
     # work conjugate G.T*v; useful as a sign check, *not* a continuum result.
-    # We report C^{-1} G.T (u_n-u0) because this is the thermal change
-    # predicted by the adiabatic C*dtheta=-T0*G.T*du limiting model.
+    # The indicator is -T0*C^{-1}*G.T*(u_n-u0), the temperature change
+    # predicted by the adiabatic limit C*dtheta=-T0*G.T*du.
     from scipy.sparse.linalg import spsolve as _solve
     indicator=-T0*_solve(Ct.tocsc(),G.T@(U[-1]-U[0]))
     imin=int(np.argmin(T)); it,node=np.unravel_index(imin,T.shape)

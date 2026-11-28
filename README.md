@@ -6,7 +6,7 @@
 
 **Parametric finite element analysis of a perforated plate under thermal loading**
 
-> **v0.8.0 — circular-hole and curved-element verification, November 2026.** This version adds circular-hole geometry, curved T6 isoparametric field assembly, and static analytical Kirsch/finite-width stress benchmarks. The CLI and Streamlit interface support rectangular openings; circular-hole models are dedicated verification utilities. Sampled peak stresses and short-time coupled thermal-shock responses remain outside the validated engineering-design scope.
+> **v0.8.1 maintenance release candidate — numerical robustness and reproducibility.** See the [maintenance release notes](docs/RELEASE_NOTES_0.8.1.md) and [integrated verification record](docs/INTEGRATED_VERIFICATION_0.8.1.md). The v0.8.0 baseline introduced circular-hole and curved-element verification. This version adds circular-hole geometry, curved T6 isoparametric field assembly, and static analytical Kirsch/finite-width stress benchmarks. The CLI and Streamlit interface support rectangular openings; circular-hole models are dedicated verification utilities. Sampled peak stresses and short-time coupled thermal-shock responses remain outside the validated engineering-design scope.
 
 ![Six-panel computational overview: temperature, displacement, element-centroid von Mises stress, Fourier heat flux, T3 mesh and displayed deformed geometry](results/figures/overview.png)
 
@@ -47,7 +47,7 @@ The experimental [`circular_geometry`](src/thermofem2d/circular_geometry.py) mod
 - Prescribed temperatures on named boundaries; constant imposed inward heat flux and uniform volumetric heat sources.
 - Linear, small-strain **plane-stress** elasticity with thermal-expansion loads and optional constant mechanical tractions.
 - Separately prescribed `ux` and `uy` on named boundaries with incompatible thermal corner values rejected.
-- Temperature, displacement magnitude, and **element-centroid** von Mises stress contour plots; **element-centroid Fourier heat-flux maps**, deformed-mesh visualization with a stated magnification factor, mesh inspection, CSV + JSON results.
+- Temperature, displacement magnitude, and **element-centroid** von Mises stress contour plots; **element-centroid Fourier heat-flux maps**, deformed-mesh visualization with a stated magnification factor, mesh inspection, zero-based element connectivity, transient nodal temperature histories, and CSV/JSON results.
 - Optional interactive Streamlit interface (geometry sliders and interactive parameter configuration).
 - Reproducible analytical checks, high-accuracy independent **temporal** reference integration, a **separate Q4 reference FEM** for spatial cross-checks (not an application-selectable element yet), a **continuum-manufactured coupled transient benchmark**, linearized thermoelastic energy-budget diagnostics, mesh/time-step sensitivity studies, and GitHub Actions tests.
 
@@ -106,7 +106,7 @@ Boundary identifiers are `left`, `right`, `top`, `bottom`, `hole`. Prescribed th
 
 ## Visualization and export
 
-The T3 computed 6-panel overview above shows the **actual perforated geometry**. Individual figures are available under `results/figures/`, including `heat_flux.png` and `deformed_mesh.png`. Thermal flux is sampled at parent-element centroids as the vector `q = -k grad(T)` in W/m². The deformed-mesh diagram **magnifies** the displacement field; its amplification factor is shown in the plot title. Original and displaced meshes are overlaid. Raw element heat flux vectors and centroids are exported to `results/data/element_heat_flux.csv`. Stress is evaluated at each **parent element centroid**, without nodal smoothing. T6 plots are subdivided into four visualization triangles so all midside temperatures/displacements contribute to the displayed field; replicated centroid stresses are not a higher-resolution stress evaluation.
+The T3 computed 6-panel overview above shows the **actual perforated geometry**. Individual figures are available under `results/figures/`, including `heat_flux.png` and `deformed_mesh.png`. Thermal flux is sampled at parent-element centroids as the vector `q = -k grad(T)` in W/m². The deformed-mesh diagram **magnifies** the displacement field; its amplification factor is shown in the plot title. Original and displaced meshes are overlaid. Raw element heat flux vectors and centroids are exported to `results/data/element_heat_flux.csv`. The CLI also exports zero-based element connectivity (`element_connectivity.csv`) and, for transient runs, nodal temperature histories (`temperature_history.csv`, time in seconds and temperature in kelvin). The tracked result files are retained from the published baseline pending review of the regenerated candidate outputs. Stress is evaluated at each **parent element centroid**, without nodal smoothing. T6 plots are subdivided into four visualization triangles so all midside temperatures/displacements contribute to the displayed field; replicated centroid stresses are not a higher-resolution stress evaluation.
 
 ### Coupled transient analysis (v0.3)
 

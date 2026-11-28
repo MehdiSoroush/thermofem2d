@@ -5,16 +5,16 @@ spatial discretization unless a positive off-diagonal coupling would violate
 monotonicity; such couplings are cancelled by a symmetric graph-Laplacian
 correction. The heat-capacity matrix is row-sum lumped.
 
-For T6, ordinary six-node quadratic shape functions have ZERO integral at
+For T6, ordinary six-node quadratic shape functions have zero integral at
 corner nodes. Consequently, direct row-sum lumping is singular and cannot
 be used as a positivity-preserving scheme. A conforming 4x T3 subtriangle
-space on the actual T6 nodes is used for BOTH capacity and conductivity.
+space on the actual T6 nodes is used for both capacity and conductivity.
 It has a *different thermal trial space* and must not be represented as an
 unchanged quadratic T6 temperature solution.
 
 The graph correction is artificial diffusion. This is a first-order,
-energy-conserving (row sums zero), positivity-preserving reference, NOT a
-high-order flux-corrected transport scheme. It is restricted to isotropic
+energy-conserving (row sums zero), positivity-preserving reference distinct from
+high-order flux-corrected transport schemes. It is restricted to isotropic
 homogeneous heat conduction with no volumetric source or coupling feedback
 that would invalidate a thermal-only maximum principle.
 """

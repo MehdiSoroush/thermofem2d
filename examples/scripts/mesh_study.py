@@ -1,4 +1,4 @@
-"""Sensitivity to mesh density (NOT a singular-stress convergence proof).
+"""Mesh-density sensitivity of displacement and sampled centroid stress.
 
 Run: python examples/scripts/mesh_study.py
 """
@@ -31,4 +31,4 @@ p=out/"figures"/"mesh_sensitivity_displacement.png";p.parent.mkdir(parents=True,
 fig.savefig(p,dpi=180);plt.close(fig)
 print("Mesh-sensitivity results:")
 for x in rows:print(x)
-print("NOTE: peak centroid stress continues to change; do not claim stress convergence.")
+print("Peak centroid stress remains mesh dependent over the investigated refinement range.")

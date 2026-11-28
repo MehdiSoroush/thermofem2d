@@ -1,5 +1,13 @@
 # Change history
 
+## 0.8.1 — Maintenance release candidate
+
+- Improved scale-aware affine and curved element calculations, volumetric heat-source integration, and input validation.
+- Strengthened independent Q4, thermal-shock, monotone-reference and coupled-energy verification safeguards.
+- Corrected command-line exit status, version metadata and Streamlit result persistence; added connectivity and transient temperature exports.
+- Refined scientific documentation and replaced automatic result publication with reviewable full-inventory regeneration.
+- Documented integrated regression and regeneration evidence; external physical validation and continuum peak-stress convergence remain outstanding.
+
 ## 0.8.0 — November 2026 (circular-hole and curved T6 research verification)
 
 - Added a standalone circular-hole geometry utility with eccentric-hole placement, T3 polygonal boundaries, and conforming quadratic T6 geometric edges.
