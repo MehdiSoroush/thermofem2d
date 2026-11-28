@@ -1,4 +1,4 @@
-# Integrated numerical verification — v0.8.1 development baseline
+# Integrated numerical verification — v0.8.1
 
 **Scope:** integrated numerical, application, documentation and reproducibility corrections, followed by qualification of the versioned v0.8.1 candidate. The evidence applies to the explicitly identified source trees.
 
@@ -68,3 +68,18 @@ The four new connectivity arrays have shapes 1792×3, 640×6, 1792×3 and 240×6
 The reviewed artifact set was staged in a restricted review branch by [workflow run 46183753150](https://github.com/MehdiSoroush/thermofem2d/actions/runs/46183753150). All 125 regenerated output hashes were checked against the pinned comparison manifest, and the resulting 73 added or modified result-file blobs were transferred into the integration branch. The temporary staging workflow is excluded from the integration. The original v0.8.0 tag is retained. It does not establish independent external FEM validation or physical convergence of the coupled thermal-shock or continuous peak-stress predictions.
 
 The comparison manifest SHA-256 is `a7910fb30255e8ae6e2eb9cdd1016f099cf3627eafe5e19c36123b15661ff8b9`. The reference and regenerated archives were obtained from workflow run 46183079321 (artifact IDs 15278731347 and 15278387380). Artifact retention is time limited.
+
+## Regeneration after incorporation of reviewed outputs
+
+At integration commit `7b2c73dd48774e6fe4a545f6576fd3134f099da5`, the [push numerical CI](https://github.com/MehdiSoroush/thermofem2d/actions/runs/46183839376), [pull-request numerical CI](https://github.com/MehdiSoroush/thermofem2d/actions/runs/46183843174) and [complete regeneration](https://github.com/MehdiSoroush/thermofem2d/actions/runs/46183843159) completed successfully. The regeneration job reported 223 passed tests and one skipped test. All 17 generation commands completed and the release integrity check passed for version 0.8.1 and 22 Markdown documents.
+
+| Comparison against incorporated output inventory | Files |
+| --- | ---: |
+| Byte-identical | 123 |
+| Within declared comparison criteria | 2 |
+| Review required | 0 |
+| Missing | 0 |
+| New | 0 |
+| Total | 125 |
+
+The comparison used the tolerances and nondeterministic-field policy defined above. This result demonstrates reproducibility of the incorporated inventory under the recorded workflow environment; it does not establish independent physical validation. The subsequent documentation-only publication wording update does not change solver code or result files.

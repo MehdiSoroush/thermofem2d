@@ -1,8 +1,8 @@
-# ThermoFEM-2D v0.8.1 — Maintenance release candidate
+# ThermoFEM-2D v0.8.1 — Numerical robustness and reproducibility
 
 **Mehdi Soroush**
 
-Version 0.8.1 is a maintenance candidate for the thermal and linear plane-stress thermoelastic finite element research package. The application-supported model remains a rectangular plate with a rectangular opening. Circular-hole and curved-field calculations remain dedicated verification modules.
+Version 0.8.1 provides maintenance improvements to the thermal and linear plane-stress thermoelastic finite element research package. The application-supported model remains a rectangular plate with a rectangular opening. Circular-hole and curved-field calculations remain dedicated verification modules.
 
 ## Changes
 
@@ -17,7 +17,7 @@ Version 0.8.1 is a maintenance candidate for the thermal and linear plane-stress
 
 The integrated pre-version-update source tree passed both platform-matrix CI workflows and the complete results-generation workflow. The latter reported 223 passing tests and one skipped test, 119 existing outputs regenerated and six additional exports. The exact tested revisions, run links, output classifications and limitations are recorded in [Integrated verification](INTEGRATED_VERIFICATION_0.8.1.md).
 
-The versioned candidate subsequently passed both numerical CI workflows and all 17 regeneration commands. The generated inventory and original published outputs were compared using their recorded hashes, structured numerical values and visual review of all 26 nonidentical figures. See [the candidate qualification](INTEGRATED_VERIFICATION_0.8.1.md#versioned-candidate-qualification). The reviewed result artifacts have been incorporated from the hash-verified regeneration archive. Final release-head verification remains required.
+The versioned candidate subsequently passed both numerical CI workflows and all 17 regeneration commands. The generated inventory and original published outputs were compared using their recorded hashes, structured numerical values and visual review of all 26 nonidentical figures. See [the candidate qualification](INTEGRATED_VERIFICATION_0.8.1.md#versioned-candidate-qualification). The reviewed result artifacts have been incorporated from the hash-verified regeneration archive. The [subsequent regeneration of the incorporated outputs](https://github.com/MehdiSoroush/thermofem2d/actions/runs/46183843159) reproduced all 125 files: 123 were byte-identical and two satisfied the declared comparison criteria, with no unresolved flags.
 
 ## Scope
 

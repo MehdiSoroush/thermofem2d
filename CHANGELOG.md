@@ -1,6 +1,6 @@
 # Change history
 
-## 0.8.1 — Maintenance release candidate
+## 0.8.1 — Numerical robustness and reproducibility
 
 - Improved scale-aware affine and curved element calculations, volumetric heat-source integration, and input validation.
 - Strengthened independent Q4, thermal-shock, monotone-reference and coupled-energy verification safeguards.

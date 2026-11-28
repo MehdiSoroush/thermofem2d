@@ -6,7 +6,7 @@
 
 **Parametric finite element analysis of a perforated plate under thermal loading**
 
-> **v0.8.1 maintenance release candidate — numerical robustness and reproducibility.** See the [maintenance release notes](docs/RELEASE_NOTES_0.8.1.md) and [integrated verification record](docs/INTEGRATED_VERIFICATION_0.8.1.md). The v0.8.0 baseline introduced circular-hole and curved-element verification. This version adds circular-hole geometry, curved T6 isoparametric field assembly, and static analytical Kirsch/finite-width stress benchmarks. The CLI and Streamlit interface support rectangular openings; circular-hole models are dedicated verification utilities. Sampled peak stresses and short-time coupled thermal-shock responses remain outside the validated engineering-design scope.
+> **v0.8.1 — numerical robustness and reproducibility.** See the [maintenance release notes](docs/RELEASE_NOTES_0.8.1.md) and [integrated verification record](docs/INTEGRATED_VERIFICATION_0.8.1.md). The v0.8.0 baseline introduced circular-hole geometry, curved T6 isoparametric field assembly, and static analytical Kirsch/finite-width stress benchmarks. Version 0.8.1 strengthens numerical input validation, application output integrity and reproducibility. The CLI and Streamlit interface support rectangular openings; circular-hole models are dedicated verification utilities. Sampled peak stresses and short-time coupled thermal-shock responses remain outside the validated engineering-design scope.
 
 ![Six-panel computational overview: temperature, displacement, element-centroid von Mises stress, Fourier heat flux, T3 mesh and displayed deformed geometry](results/figures/overview.png)
 
