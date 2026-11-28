@@ -1,6 +1,6 @@
 # Integrated numerical verification — v0.8.1 development baseline
 
-**Scope:** pre-version-update integration of numerical, application, documentation and reproducibility corrections. This record concerns the tested source tree and is not a validation certificate for a later release.
+**Scope:** integrated numerical, application, documentation and reproducibility corrections, followed by qualification of the versioned v0.8.1 candidate. The evidence applies to the explicitly identified source trees.
 
 ## Tested revisions and environment
 
@@ -46,3 +46,25 @@ The presence of a shared flag is not evidence that the underlying outputs are id
 The results provide regression and reproducibility evidence for the tested finite element implementation. They do not establish continuum accuracy for arbitrary coupled thermal shocks, external FEM agreement, convergence of continuous stress maxima, or design allowables. The original 2016 numerical solution remains unreproduced.
 
 This record is retained independently of subsequent maintenance candidate versioning and regeneration. Workflow artifacts are subject to GitHub Actions retention limits.
+
+## Versioned candidate qualification
+
+The versioned candidate `0f4cf9471895d5fa20e4bb5825867770135ba290` and its pull-request checkout `cc835702e3f369c67070975ff277aac48d4d4425` have the identical tree `bd1758655f715242d6c475d3f11ac6aaaa4ccebc`. Both [push CI](https://github.com/MehdiSoroush/thermofem2d/actions/runs/46183075297) and [pull-request CI](https://github.com/MehdiSoroush/thermofem2d/actions/runs/46183079311) succeeded. [Full regeneration](https://github.com/MehdiSoroush/thermofem2d/actions/runs/46183079321) also succeeded, producing reference and candidate archives. All 119 reference and 125 candidate output SHA-256 hashes were independently checked against the comparison manifest.
+
+| Classification | Versioned candidate |
+| --- | ---: |
+| Byte-identical | 52 |
+| Within numerical tolerance | 31 |
+| Review required | 36 |
+| Additional exports | 6 |
+| Missing | 0 |
+
+All 36 review flags were inspected. The four application summaries and four overview images contain the corrected version and validation metadata; the manufactured-solution JSON contains a revised description of the analytical reference. The 22 nonidentical scientific PNGs were inspected alongside their published counterparts. The plotted trends, axes, legends and scientific interpretations were consistent, including roundoff-level differences in the manufactured-solution figures. Seven scientific PNGs have differing pixel dimensions; visual agreement is not pixel equivalence.
+
+The three thermal-shock CSV tables retain all 22 cases and add four diagnostic columns; all common values satisfy the declared numeric comparison tolerance. The associated JSON contains the corresponding 88 additional fields. The energy-budget CSV contains 16 cases, with 23 numerical differences outside the general comparison tolerance confined to residual diagnostics. Maximum absolute differences are 1.175e-11 J (energy identity), 4.427e-12 (relative identity), 1.530e-6 N (mechanical residual), and 5.446e-5 W (thermal residual). These are precision-sensitive discrete residuals rather than evidence of a material change in the computed fields or energy terms.
+
+The four new connectivity arrays have shapes 1792×3, 640×6, 1792×3 and 240×6 for the steady T3, steady T6, offset transient T3 and coupled transient T6 models, respectively. Indices are integral, in bounds and distinct within each element. The two temperature histories have 11 and 26 time rows, respectively; all values are finite, time coordinates increase strictly and the final temperatures agree exactly with the corresponding nodal output.
+
+The resulting qualification supports incorporation of the reviewed artifact set. The original v0.8.0 tag is retained. It does not establish independent external FEM validation or physical convergence of the coupled thermal-shock or continuous peak-stress predictions.
+
+The comparison manifest SHA-256 is `a7910fb30255e8ae6e2eb9cdd1016f099cf3627eafe5e19c36123b15661ff8b9`. The reference and regenerated archives were obtained from workflow run 46183079321 (artifact IDs 15278731347 and 15278387380). Artifact retention is time limited.
