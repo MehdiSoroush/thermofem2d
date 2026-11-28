@@ -1,0 +1,74 @@
+name: Stage reviewed v0.8.1 results
+on:
+  push:
+    branches: [maintenance/stage-v081-results]
+    paths:
+      - .github/workflows/stage-reviewed-results.yml
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    if: github.repository == 'MehdiSoroush/thermofem2d' && github.ref == 'refs/heads/maintenance/stage-v081-results'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Verify staging ancestry
+        run: |
+          test "$(git rev-parse HEAD^)" = '0f4cf9471895d5fa20e4bb5825867770135ba290'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/stage-reviewed-results.yml'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46183079321
+          name: reproduced-results-46183079321
+          path: ${{ runner.temp }}/reviewed-results
+      - name: Verify reviewed result hashes and copy only generated outputs
+        env:
+          ARTIFACT: ${{ runner.temp }}/reviewed-results
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          from collections import Counter
+          root = Path(os.environ["ARTIFACT"])
+          roots = {"results", "results-offset", "results-t6", "results-coupled"}
+          def digest(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          report = root/"reproducibility/comparison.json"
+          assert digest(report) == "a7910fb30255e8ae6e2eb9cdd1016f099cf3627eafe5e19c36123b15661ff8b9"
+          assert (root/"reproducibility/commit.txt").read_text().strip() == "cc835702e3f369c67070975ff277aac48d4d4425"
+          data = json.loads(report.read_text())
+          assert data["counts"] == {"new_output":6,"within_tolerance":31,"review_required":36,"byte_identical":52}
+          entries = data["files"]
+          assert len(entries) == 125
+          actual = {p.relative_to(root).as_posix() for d in roots for p in (root/d).rglob("*") if p.is_file()}
+          assert actual == set(entries)
+          for name, entry in entries.items():
+              rel = Path(name)
+              assert not rel.is_absolute() and ".." not in rel.parts and rel.parts[0] in roots
+              assert rel.suffix in {".csv", ".json", ".png"}
+              src = root/rel
+              assert src.is_file() and not src.is_symlink()
+              assert digest(src) == entry["sha256_regenerated"]
+              if "sha256_reference" in entry:
+                  assert digest(rel) == entry["sha256_reference"]
+              else:
+                  assert not rel.exists()
+          for name in sorted(entries):
+              target = Path(name)
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(root/target, target)
+          print("Verified and staged exact reviewed artifact: 125 output files")
+          PY
+      - name: Commit only reviewed generated outputs on staging branch
+        run: |
+          git add results results-offset results-t6 results-coupled
+          test "$(git diff --cached --name-only | wc -l)" -eq 73
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "results: stage reviewed v0.8.1 numerical and graphical artifacts"
+          git push origin HEAD:refs/heads/maintenance/stage-v081-results
