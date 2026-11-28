@@ -1,6 +1,6 @@
 """Reproduce the 2-D thermal-shock spatial-resolution investigation.
 
-This script prepares a publication-review dataset, not a release commit.
+Generates numerical datasets for thermal boundary-layer verification.
 The exact erfc temperature field is a *local* benchmark near the left edge.
 It is not an exact solution for the full perforated-plate geometry.
 """
