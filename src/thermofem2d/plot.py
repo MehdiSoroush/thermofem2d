@@ -5,6 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.tri as mtri
 import numpy as np
+from . import __version__
 from .solve import Solution
 from .fem import element_heat_flux
 from .element import plotting_triangles,element_type_for_mesh
@@ -94,7 +95,7 @@ def make_figures(s:Solution,outdir:str|Path)->list[Path]:
     ax.set_title(f"Deformation displayed ×{scale:.3g}")
     for ax in axes[1]:
         ax.set_aspect("equal");ax.set_xlabel("x [m]");ax.set_ylabel("y [m]")
-    fig.suptitle(f"ThermoFEM-2D v0.3.0 | {element_kind} computed fields and mesh")
+    fig.suptitle(f"ThermoFEM-2D v{__version__} | {element_kind} computed fields and mesh")
     p=outdir/"overview.png";fig.savefig(p,dpi=180);plt.close(fig);output.append(p)
     if s.displacement_history is not None:
         fig, ax = plt.subplots(figsize=(9,5), layout="constrained")

@@ -1,5 +1,6 @@
 """Real Matplotlib/CLI postprocessing smoke tests without Streamlit dependency."""
 import numpy as np
+from thermofem2d import __version__
 from thermofem2d.cli import main
 from thermofem2d.plot import make_figures
 from thermofem2d.solve import solve_model
@@ -19,7 +20,7 @@ def test_cli_writes_traceable_heat_flux_csv(tmp_path):
     from pathlib import Path
     input_path = Path(__file__).resolve().parents[1] / "examples" / "steady_plate.json"
     summary = main(["--config", str(input_path), "--out", str(output)])
-    assert summary["version"] == "0.3.0"
+    assert summary["version"] == __version__
     assert summary["plate_material_area_m2"] == 3.952
     q = np.loadtxt(output / "data" / "element_heat_flux.csv", skiprows=1, delimiter=",")
     assert q.shape == (summary["elements"], 4)
