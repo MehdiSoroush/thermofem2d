@@ -42,17 +42,35 @@ class Differences:
     def record(self, kind, location, old, new):
         self.counts[kind] += 1
         if len(self.examples) < 20:
+            safe = lambda value: str(value) if isinstance(value, float) and not math.isfinite(value) else value
             self.examples.append({"kind": kind, "location": location,
-                                  "reference": old, "regenerated": new})
+                                  "reference": safe(old), "regenerated": safe(new)})
 
-    def value(self, old, new, location, field=""):
+    def value(self, old, new, location, field="", *, csv_value=False):
         if old == new and type(old) is type(new):
+            if isinstance(old, float) and not math.isfinite(old):
+                self.record("nonfinite_difference", location, str(old), str(new))
+            elif csv_value and isinstance(old, str) and old.strip().lower() in {"nan", "inf", "+inf", "-inf", "infinity", "+infinity", "-infinity"}:
+                self.record("nonfinite_difference", location, old, new)
             return
         if field == "elapsed_wall_s":
-            self.counts["runtime_difference"] += 1
-            return
+            try:
+                valid = all(math.isfinite(float(x)) and float(x) >= 0 for x in (old, new))
+            except (TypeError, ValueError, OverflowError):
+                valid = False
+            if valid:
+                self.counts["runtime_difference"] += 1
+                return
         if isinstance(old, bool) or isinstance(new, bool) or old is None or new is None:
-            self.record("metadata_difference", location, old, new)
+            self.record("metadata_difference", location, str(old), str(new))
+            return
+        if not csv_value and (isinstance(old, str) or isinstance(new, str)):
+            self.record("metadata_difference", location, str(old), str(new))
+            return
+        # Integral identifiers, counts and indices require exact agreement.
+        if (type(old) is int and type(new) is int) or (csv_value and all(isinstance(x, str) and x.lstrip("+-").isdigit() for x in (old, new))):
+            if int(old) != int(new):
+                self.record("structure_difference", location, old, new)
             return
         try:
             a, b = float(old), float(new)
@@ -60,12 +78,12 @@ class Differences:
             self.record("metadata_difference", location, old, new)
             return
         if not (math.isfinite(a) and math.isfinite(b)):
-            if (math.isnan(a) and math.isnan(b)) or a == b:
-                self.counts["matching_nonfinite"] += 1
-            else:
-                self.record("nonfinite_difference", location, str(old), str(new))
+            self.record("nonfinite_difference", location, str(old), str(new))
             return
         delta = abs(a-b)
+        if not math.isfinite(delta):
+            self.record("numeric_difference", location, str(old), str(new))
+            return
         self.max_abs = max(self.max_abs, delta)
         atol = FLUX_ATOL if field in ("heat_flux_x_W_per_m2", "heat_flux_y_W_per_m2") else ATOL
         if delta > atol + RTOL*abs(a):
@@ -100,8 +118,7 @@ class Differences:
 
 
 def compare_file(old, new):
-    if digest(old) == digest(new):
-        return {"status": "byte_identical"}
+    identical = digest(old) == digest(new)
     d = Differences()
     if old.suffix == ".csv":
         with old.open(encoding="utf-8", newline="") as f:
@@ -116,12 +133,18 @@ def compare_file(old, new):
                 d.record("structure_difference", f"row {row}", len(ar), len(br))
                 continue
             for field, x, y in zip(a[0], ar, br):
-                d.value(x, y, f"row {row}, {field}", field)
-        return d.summary()
+                d.value(x, y, f"row {row}, {field}", field, csv_value=True)
+        result = d.summary()
+        if identical and result["status"] == "within_tolerance":
+            result["status"] = "byte_identical"
+        return result
     if old.suffix == ".json":
         d.tree(json.loads(old.read_text(encoding="utf-8")),
                json.loads(new.read_text(encoding="utf-8")))
-        return d.summary()
+        result = d.summary()
+        if identical and result["status"] == "within_tolerance":
+            result["status"] = "byte_identical"
+        return result
     if old.suffix == ".png":
         with Image.open(old) as a, Image.open(new) as b:
             if a.size != b.size:
@@ -130,9 +153,9 @@ def compare_file(old, new):
             ar = np.asarray(a.convert("RGBA"))
             br = np.asarray(b.convert("RGBA"))
             changed = int(np.count_nonzero(np.any(ar != br, axis=2)))
-        return {"status": "review_required" if changed else "pixel_identical",
+        return {"status": "review_required" if changed else ("byte_identical" if identical else "pixel_identical"),
                 "changed_pixels": changed, "total_pixels": int(ar.shape[0]*ar.shape[1])}
-    return {"status": "review_required", "reason": "unsupported changed file type"}
+    return {"status": "byte_identical"} if identical else {"status": "review_required", "reason": "unsupported changed file type"}
 
 
 def compare_outputs(reference, candidate):
