@@ -21,7 +21,7 @@ that would invalidate a thermal-only maximum principle.
 from dataclasses import dataclass
 import numpy as np
 from scipy.sparse import coo_matrix, diags
-from .element import plotting_triangles
+from .element import plotting_triangles, has_curved_elements
 from .fem import assemble_thermal
 from .q4_reference import assemble_quad
 
@@ -38,6 +38,8 @@ class MonotoneThermal:
 
 def _linear_subtriangle_heat_matrices(mesh, mat):
     """P1 assembly on four subtriangles per affine T6; no T6 mass lumping."""
+    if mesh.elements.shape[1]!=6 or has_curved_elements(mesh):
+        raise ValueError('P1 subtriangle reference requires affine T6 geometry')
     tri=plotting_triangles(mesh)
     xyz=mesh.nodes
     n=len(xyz)
@@ -125,8 +127,8 @@ def assemble_subtriangle_thermal_coupling(mesh, mat):
     from .element import shape_and_gradients, strain_displacement
     from scipy.sparse import coo_matrix
 
-    if mesh.elements.shape[1]!=6:
-        raise ValueError('P2/P1 coupling requires a six-node triangle mesh')
+    if mesh.elements.shape[1]!=6 or has_curved_elements(mesh):
+        raise ValueError('P2/P1 coupling requires an affine six-node triangle mesh')
     dth=plane_stress_matrix(float(mat['E']),float(mat['nu'])) @ np.array(
         [float(mat['alpha']),float(mat['alpha']),0.]
     )

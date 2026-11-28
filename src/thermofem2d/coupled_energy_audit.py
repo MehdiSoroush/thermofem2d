@@ -50,7 +50,7 @@ def audit_coupled_energy(system, result, *, thermal_case='reference', feedback=T
     if thermal_case not in ('reference','boundary_step','preheated_equilibrium'):
         raise ValueError('unsupported thermal Dirichlet specification')
     t = np.asarray(result.times, dtype=float)
-    if len(t)<2 or not np.all(np.isfinite(t)):
+    if t.ndim!=1 or len(t)<2 or not np.all(np.isfinite(t)):
         raise ValueError('at least two finite time points required')
     dts=np.diff(t); dt=float(dts[0]);
     if dt<=0 or not np.allclose(dts,dt,atol=1e-16,rtol=2e-11):
@@ -60,10 +60,12 @@ def audit_coupled_energy(system, result, *, thermal_case='reference', feedback=T
     V=np.asarray(result.velocity_history,dtype=float).reshape(N,nu)
     T=np.asarray(result.temperature_history,dtype=float)
     loads=np.asarray(result.load_history,dtype=float)
-    if T.shape!=(N,n) or loads.shape!=(N,) or not np.all(np.isfinite(U)) or not np.all(np.isfinite(V)) or not np.all(np.isfinite(T)):
+    if (T.shape!=(N,n) or loads.shape!=(N,)
+            or not all(np.all(np.isfinite(x)) for x in (U,V,T,loads))):
         raise ValueError('invalid state history shape or nonfinite entries')
     T0=float(system.reference_temperature)
-    if T0<=0: raise ValueError('positive reference temperature required')
+    if not np.isfinite(T0) or T0<=0:
+        raise ValueError('positive finite reference temperature required')
     th=T-T0
     fixed_u=np.asarray(sorted(system.fixed_u),dtype=int)
     if any(abs(system.fixed_u[int(i)])>1e-13 for i in fixed_u) or np.max(np.abs(V[:,fixed_u]),initial=0)>1e-11:
