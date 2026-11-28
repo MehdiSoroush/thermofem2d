@@ -17,7 +17,7 @@ Version 0.8.1 is a maintenance candidate for the thermal and linear plane-stress
 
 The integrated pre-version-update source tree passed both platform-matrix CI workflows and the complete results-generation workflow. The latter reported 223 passing tests and one skipped test, 119 existing outputs regenerated and six additional exports. The exact tested revisions, run links, output classifications and limitations are recorded in [Integrated verification](INTEGRATED_VERIFICATION_0.8.1.md).
 
-The versioned candidate subsequently passed both numerical CI workflows and all 17 regeneration commands. The generated inventory and original published outputs were compared using their recorded hashes, structured numerical values and visual review of all 26 nonidentical figures. See [the candidate qualification](INTEGRATED_VERIFICATION_0.8.1.md#versioned-candidate-qualification). Incorporation of the reviewed result artifacts and final release-head verification remain required.
+The versioned candidate subsequently passed both numerical CI workflows and all 17 regeneration commands. The generated inventory and original published outputs were compared using their recorded hashes, structured numerical values and visual review of all 26 nonidentical figures. See [the candidate qualification](INTEGRATED_VERIFICATION_0.8.1.md#versioned-candidate-qualification). The reviewed result artifacts have been incorporated from the hash-verified regeneration archive. Final release-head verification remains required.
 
 ## Scope
 
