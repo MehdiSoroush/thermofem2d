@@ -1,6 +1,6 @@
 # ThermoFEM-2D v0.8.0 — Circular-hole and curved-element verification
 
-**Mehdi Soroush · November 2026 · Release-candidate documentation**
+**Mehdi Soroush · 19 November 2026**
 
 Version 0.8.0 extends the reproducible **research verification** capability of ThermoFEM-2D to circular-hole geometry, quadratically curved isoparametric T6 element assembly, and static analytical stress-concentration benchmarks. It does **not** make circular holes selectable in the ordinary JSON/CLI or Streamlit application. The application-supported rectangular-hole solver remains available with straight-sided T3 and T6 elements.
 
@@ -32,9 +32,9 @@ python examples/scripts/verify_kirsch.py
 python examples/scripts/check_release_integrity.py
 ```
 
-A separate Windows / CPython 3.14.10 **scratch-checkout regeneration audit** at merged PR #10 commit `ba29e63abb6d84fa267029ea3391ba9a348f4d32` removed 77 target outputs from a disposable checkout and regenerated them using 12 commands. All commands completed; 31 structured outputs agreed within stated tolerances, 42 PNG files were pixel-identical, and four more PNGs were accepted after visual plot comparison despite differing pixels. This is **reproducibility evidence**, not an independent spatial-FEM or experimental validation. See [the documented audit](REPRODUCIBILITY_AUDIT_0.8.0.md).
+A separate Windows / CPython 3.14.10 isolated-checkout regeneration audit at merged PR #10 commit `ba29e63abb6d84fa267029ea3391ba9a348f4d32` removed 77 target outputs from an isolated checkout and regenerated them using 12 commands. All commands completed; 31 structured outputs agreed within stated tolerances, 42 PNG files were pixel-identical, and four more PNGs were accepted after visual plot comparison despite differing pixels. This is **reproducibility evidence**, not an independent spatial-FEM or experimental validation. See [the documented audit](REPRODUCIBILITY_AUDIT_0.8.0.md).
 
-The release must still pass CI and release-metadata checks **at its final candidate commit**. A subsequent automated results-publishing commit changed three generated files after the audited PR #10 merge snapshot.
+The [release-head CI workflow](https://github.com/MehdiSoroush/thermofem2d/actions/runs/44530688227) completed successfully at commit `196a38e4b05e73ab7d2b8a97db16968706e9f670`. The regeneration audit applies to the earlier PR #10 snapshot; three generated files were modified by a subsequent automated results-publishing commit.
 
 ## Scope limitations
 
@@ -43,6 +43,6 @@ The release must still pass CI and release-metadata checks **at its final candid
 - No matched external-FEM solver comparison has been completed for these exact curved-hole models, and no fracture, yielding, fatigue or design-allowable predictions are established.
 - Mass/coupling assembly consistency does **not** validate full two-way transient curved-hole thermoelasticity.
 - Early-time coupled thermal shock and cooling predictions retain substantial spatial/time-integration sensitivity; previous v0.7 qualifications still apply.
-- The original 2016 MATLAB coursework matrices and numerical results have not been independently reproduced. All graphs and tables in this release are new 2026 computations; no new experiments were conducted.
+- The original 2016 MATLAB matrices and numerical results have not been independently reproduced. All graphs and tables in this release are new 2026 computations; no new experiments were conducted.
 
 **Intended use:** transparent scientific computing, code verification and reproducible research examples. Results must not be treated as certified structural-integrity or thermal-shock design values.

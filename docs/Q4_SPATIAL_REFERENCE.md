@@ -73,7 +73,7 @@ The Q4 and triangular mesh generators produce **the same spatial coordinates at 
 | 6 | 0.002979 | 0.012403 | 1.936 | 6.546 |
 | 8 | 0.002499 | 0.009930 | 1.184 | 4.886 |
 
-The **T3–Q4** differences decrease across these four refinement levels. T6–Q4 temperature difference is not strictly monotone at the first refinement; it subsequently decreases. The T6–Q4 *relative* displacement difference at the finest investigated level remains approximately **60.4% of the Q4 RMS displacement magnitude**, much too large to call the spatial results mutually converged. The T3–Q4 relative displacement difference at that level remains approximately **14.6%**.
+The **T3–Q4** differences decrease across these four refinement levels. T6–Q4 temperature difference is not strictly monotone at the first refinement; it subsequently decreases. The T6–Q4 *relative* displacement difference at the finest investigated level remains approximately **60.4% of the Q4 RMS displacement magnitude**, indicating that mutual spatial convergence has not been established. The T3–Q4 relative displacement difference at that level remains approximately **14.6%**.
 
 These differences may reflect approximation order, inertia/dispersion, finite mesh resolution, discretization effects and implementation differences. The present evidence **does not determine which spatial solver is closer to the continuum solution**. This is a numerical consistency benchmark and a transparent identified limitation, **not** a declaration that the fully coupled model has been independently physically validated.
 

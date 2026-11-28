@@ -8,7 +8,7 @@ This release verifies the transient **T3/T6** plane-stress formulation along thr
 2. **Thermodynamic energy balance:** for insulated boundaries, zero prescribed support motions, and no heat/traction sources, a continuum-derived energy and dissipation identity is evaluated directly from computed fields. Its defect is expected to approach zero as the time step decreases, but the present Newmark/backward-Euler combination is **not** an exactly energy-conserving time discretization.
 3. **Exploratory spatial sensitivity:** T3/T6 analyses on several meshes compare global measures and local element-centroid stress diagnostics. No exact solution or converged peak-stress value is asserted.
 
-The underlying 2016 coursework used the general classical coupled thermoelastic equations. The present version is a new **reduced plane-stress, constant-coefficient** implementation. Its element matrices and numerical results have **not** yet been independently validated in another FE code.
+The 2016 study formulated classical coupled thermoelasticity. Version 0.4 implements an independent reduced plane-stress, constant-coefficient model. External finite element comparison of its matrices and numerical results was outstanding at this milestone.
 
 ## Semi-discrete equations
 
@@ -52,7 +52,7 @@ The benchmark uses a 2 m × 2 m plate with one offset rectangular opening, the e
 | T6 | 32 | 3.125e-6 | 0.006467 | 1.135 |
 | T6 | 64 | 1.5625e-6 | 0.004609 | 0.417 |
 
-These are **absolute differences between numerical time integrators on the same mesh**, not continuum discretization errors. Their reduction indicates temporal consistency over the tested horizon; the T6 temperature sequence is not monotone in an ideal power-law ratio, so we do **not** claim a measured formal convergence order.
+These are **absolute differences between numerical time integrators on the same mesh**, not continuum discretization errors. Their reduction indicates temporal consistency over the tested horizon; the T6 temperature sequence is not monotone in an ideal power-law ratio, and therefore does not establish a formal observed convergence order.
 
 The dimensionless residual of the reference semi-discrete free-DOF equations, normalized as specified in the implementation, was below `1.5e-16` for the listed cases. This checks algebraic consistency of the ODE reference; it does **not** quantify spatial discretization error.
 
