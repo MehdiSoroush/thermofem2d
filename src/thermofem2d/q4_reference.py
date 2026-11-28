@@ -91,12 +91,12 @@ def _matrix(rows,cols,values,n):
 def assemble_quad(mesh:QuadMesh,mat:Mapping):
     """Return Ktheta,Ctheta,Ku,M,G from independent isoparametric Q4 assembly."""
     E,nu=float(mat["E"]),float(mat["nu"])
-    if not 0<E or not -1<nu<.5:
+    if not np.all(np.isfinite([E,nu])) or not 0<E or not -1<nu<.5:
         raise ValueError("unsupported elastic constants")
     k,rho,c,h,alpha=(float(mat[t]) for t in
                     ("conductivity","density","heat_capacity","thickness","alpha"))
-    if min(k,rho,c,h)<=0:
-        raise ValueError("thermal/mass parameters must be positive")
+    if not np.all(np.isfinite([k,rho,c,h,alpha])) or min(k,rho,c,h)<=0:
+        raise ValueError("thermal/mass parameters must be finite and positive; alpha must be finite")
     D=E/(1-nu*nu)*np.array([[1.,nu,0],[nu,1.,0],[0,0,(1-nu)/2]])
     dth=D @ np.array([alpha,alpha,0.])
     n=len(mesh.nodes)
@@ -216,7 +216,8 @@ def solve_q4_coupled(config:Mapping)->QuadReference:
     if a.get("initial_displacement",0)!=0 or a.get("initial_velocity",0)!=0:
         raise ValueError("only zero initial displacement/velocity supported")
     t_ref=float(mat["T_ref"])
-    if t_ref<=0: raise ValueError("T_ref must be absolute temperature")
+    if not np.isfinite(t_ref) or t_ref<=0:
+        raise ValueError("T_ref must be positive finite absolute temperature")
     dt=float(a["time_step"]);steps=a["steps"]
     if not np.isfinite(dt) or dt<=0 or isinstance(steps,bool) or not isinstance(steps,int) or not 1<=steps<=10000:
         raise ValueError("invalid time grid")
@@ -228,6 +229,8 @@ def solve_q4_coupled(config:Mapping)->QuadReference:
     f=_edge_load(mesh,a.get("traction_bc",{}),mat["thickness"],2)
     q=_edge_load(mesh,a.get("inward_heat_flux",{}),mat["thickness"],1)
     Q=float(a.get("volumetric_heat_source",0.))
+    if not np.isfinite(Q):
+        raise ValueError("volumetric heat source must be finite")
     if Q:
         for conn in mesh.cells:
             p=mesh.nodes[conn]
@@ -236,19 +239,26 @@ def solve_q4_coupled(config:Mapping)->QuadReference:
                     Nq,dn=q4_shape(xi,eta)
                     q[conn]+=Q*mat["thickness"]*np.linalg.det(p.T@dn)*Nq
     fu={}
+    displacement_bc=a.get("displacement_bc",{})
+    if set(displacement_bc)-{"ux","uy"}:
+        raise ValueError("unsupported displacement component")
     for name,component in (("ux",0),("uy",1)):
-        fu.update(_fixed(mesh,a.get("displacement_bc",{}).get(name,{}),component))
+        fu.update(_fixed(mesh,displacement_bc.get(name,{}),component))
     if not fu: raise ValueError("mechanical supports required")
     ft=_fixed(mesh,a.get("temperature_bc",{}))
     fixed=dict(fu);fixed.update({nu+i:v-t_ref for i,v in ft.items()})
     u=np.zeros(nu);v=np.zeros(nu)
     for idx,val in fu.items():u[idx]=val
     th=_initial_temperature(mesh,a,mat)-t_ref
+    if not np.all(np.isfinite(th)):
+        raise ValueError("initial temperature field must be finite")
     for idx,val in ft.items(): th[idx]=val-t_ref
     acc=np.zeros(nu)
     freeU=np.setdiff1d(np.arange(nu),list(fu))
     if len(freeU):
         acc[freeU]=spsolve(M[freeU,:][:,freeU].tocsc(),(f+G@th-Ku@u)[freeU])
+    if not np.all(np.isfinite(acc)):
+        raise ValueError("initial acceleration must be finite")
     beta=.25;gamma=.5
     mcoef=1/(beta*dt**2);vcoef=gamma/(beta*dt)
     L=bmat([[Ku+mcoef*M,-G],[vcoef*H,Kt+Ct/dt]],format="csc")
@@ -266,6 +276,8 @@ def solve_q4_coupled(config:Mapping)->QuadReference:
         b=np.r_[f+mcoef*M@up,q+Ct@th/dt-H@(vp-vcoef*up)]
         x=np.zeros(nu+N);x[ids]=vals
         if len(free):x[free]=factor.solve(b[free]-fc@vals)
+        if not np.all(np.isfinite(x)):
+            raise ValueError("Q4 coupled solution contains nonfinite values")
         nextu=x[:nu]; th=x[nu:]
         acc=mcoef*(nextu-up)
         v=vp+gamma*dt*acc;u=nextu

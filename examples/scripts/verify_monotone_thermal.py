@@ -1,7 +1,7 @@
 """Reproduce v0.7 discrete-maximum-principle and heat-balance audit.
 
-Produces traceable CSV, JSON and PNG results. No public application routes
-are modified, and the mixed-order thermal reference is labelled explicitly.
+Produces CSV, JSON and PNG results for the separate mixed-order thermal
+verification reference.
 """
 from pathlib import Path
 import csv

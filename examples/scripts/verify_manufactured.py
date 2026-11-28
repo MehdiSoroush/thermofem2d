@@ -1,7 +1,7 @@
 """Reproduce exact-solution benchmarks for the T3 heat solver.
 
 Run from repo root: python examples/scripts/verify_manufactured.py
-No historical coursework results are used as numerical ground truth here.
+The analytical manufactured solution defines the reference field.
 """
 import csv
 import json

@@ -1,7 +1,8 @@
 """Command-line entry point; creates auditable figures and data outputs."""
-import argparse,csv,json
+import argparse,json
 from pathlib import Path
 import numpy as np
+from . import __version__
 from .solve import solve_model
 from .plot import make_figures
 from .fem import element_heat_flux
@@ -9,7 +10,7 @@ from .element import element_type_for_mesh
 
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description="ThermoFEM-2D: perforated-plate FEM prototype")
+    p=argparse.ArgumentParser(description="ThermoFEM-2D: finite element analysis of perforated plates")
     p.add_argument("--config",default="examples/steady_plate.json",help="JSON model input")
     p.add_argument("--out",default="results",help="output directory")
     args=p.parse_args(argv)
@@ -33,6 +34,15 @@ def main(argv=None):
     tri=sol.mesh.elements[:,:3]
     p0,p1,p2=nodes[tri[:,0]],nodes[tri[:,1]],nodes[tri[:,2]]
     material_area = 0.5 * np.sum((p1[:,0]-p0[:,0])*(p2[:,1]-p0[:,1]) - (p1[:,1]-p0[:,1])*(p2[:,0]-p0[:,0]))
+    # Rows in the nodal and element tables use zero-based mesh ordering.
+    kind=element_type_for_mesh(sol.mesh)
+    np.savetxt(out/"data"/"element_connectivity.csv",sol.mesh.elements,fmt="%d",
+               delimiter=",",header=",".join(f"node_{i}" for i in range(sol.mesh.elements.shape[1])),
+               comments="")
+    if len(sol.times)>1:
+        np.savetxt(out/"data"/"temperature_history.csv",
+                   np.column_stack([sol.times,sol.temperature_history]),delimiter=",",
+                   header="time_s,"+",".join(f"T_{i}_K" for i in range(n)),comments="")
     if sol.displacement_history is not None:
         np.savetxt(out/"data"/"mechanical_displacement_history.csv",
                    np.column_stack([sol.times, sol.displacement_history]), delimiter=",",
@@ -40,8 +50,16 @@ def main(argv=None):
         np.savetxt(out/"data"/"mechanical_velocity_history.csv",
                    np.column_stack([sol.times, sol.velocity_history]), delimiter=",",
                    header="time_s,"+",".join(f"v_{i}_m_per_s" for i in range(2*n)), comments="")
-    summary={"version":"0.3.0","source_config":str(args.config),
-             "nodes":n,"element_type":element_type_for_mesh(sol.mesh),
+    # Remove only obsolete optional files owned by this exporter.
+    if sol.displacement_history is None:
+        for name in ("mechanical_displacement_history.csv","mechanical_velocity_history.csv"):
+            (out/"data"/name).unlink(missing_ok=True)
+        (out/"figures"/"mechanical_history.png").unlink(missing_ok=True)
+    if len(sol.times)==1:
+        (out/"data"/"temperature_history.csv").unlink(missing_ok=True)
+        (out/"figures"/"thermal_history.png").unlink(missing_ok=True)
+    summary={"version":__version__,"source_config":str(args.config),
+             "nodes":n,"element_type":kind,
              "plate_material_area_m2":float(material_area),
              "max_element_heat_flux_W_per_m2":float(np.linalg.norm(flux,axis=1).max()),"elements":len(sol.mesh.elements),
              "temperature_min_K":float(sol.temperature.min()),
@@ -53,11 +71,17 @@ def main(argv=None):
                               else "dynamic one-way thermal to structural mechanics"
                               if sol.displacement_history is not None
                               else "one-way thermal to quasi-static plane stress"),
-             "validation_status":"analytical and manufactured-solution tests; original 2016 coupled outputs not recovered"}
+             "validation_status":"Research computation; see documented verification scope and limitations."}
     (out/"data"/"summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
     print(json.dumps(summary,indent=2));print("Figures:",*[str(x) for x in images],sep="\n  ")
     return summary
 
 
-if __name__=="__main__":
+def console_main():
+    """Run the installed command with a conventional successful exit status."""
     main()
+    return 0
+
+
+if __name__=="__main__":
+    raise SystemExit(console_main())
