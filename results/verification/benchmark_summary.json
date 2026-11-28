@@ -1,5 +1,5 @@
 {
-  "verification": "analytical manufactured solution, not archival Abaqus",
+  "verification": "analytical manufactured solution",
   "exact_temperature": "T(x,y)=320+12*(x^2+y^2) K",
   "volumetric_source_W_per_m3": -2592.0,
   "temperature_dirichlet_boundary": "all outer and hole boundaries",

@@ -24,6 +24,10 @@
       "surface_flux_relative_error": 0.9989490968103792,
       "undershoot_K": 5.344836949916498e-06,
       "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 297.99999465516305,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 3.049389768472466e-10,
       "mesh_style": "uniform"
     },
     {
@@ -42,6 +46,10 @@
       "surface_flux_relative_error": 0.9975478987089995,
       "undershoot_K": 2.4506607530838664e-05,
       "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 297.99997549339247,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 1.3559972589227698e-10,
       "mesh_style": "uniform28"
     },
     {
@@ -60,6 +68,10 @@
       "surface_flux_relative_error": 0.00743371682076289,
       "undershoot_K": 1.3332421094478377,
       "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 296.66675789055216,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 4.973799150320701e-13,
       "mesh_style": "graded"
     },
     {
@@ -78,6 +90,10 @@
       "surface_flux_relative_error": 0.9989490968027799,
       "undershoot_K": 5.57143823698425e-06,
       "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 297.99999442856176,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 1.5268480924035543e-10,
       "mesh_style": "uniform"
     },
     {
@@ -96,6 +112,10 @@
       "surface_flux_relative_error": 0.9975478986503273,
       "undershoot_K": 3.728277835080007e-05,
       "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 297.99996271722165,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 1.630290902276954e-10,
       "mesh_style": "uniform28"
     },
     {
@@ -114,6 +134,10 @@
       "surface_flux_relative_error": 0.0058495575499044605,
       "undershoot_K": 3.0107988778312915,
       "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 294.9892011221687,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 2.2737367544323206e-13,
       "mesh_style": "graded"
     },
     {
@@ -127,11 +151,15 @@
       "first_radial_spacing_m": 0.08333333333333337,
       "rms_temperature_error_K": 9.855853894700644,
       "max_temperature_error_K": 11.889477135508116,
-      "surface_flux_FEM_W_per_m2": 23327.93465108885,
+      "surface_flux_FEM_W_per_m2": 23327.93465108852,
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
       "surface_flux_relative_error": 0.9968472974841383,
       "undershoot_K": 2.9489203882349102e-05,
       "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 297.9999705107961,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 1.8426288272976876e-11,
       "mesh_style": "uniform"
     },
     {
@@ -143,13 +171,17 @@
       "elements": 1344,
       "nodes": 2736,
       "first_radial_spacing_m": 0.03571428571428581,
-      "rms_temperature_error_K": 9.775894972450375,
+      "rms_temperature_error_K": 9.775894972450379,
       "max_temperature_error_K": 11.75945941028931,
-      "surface_flux_FEM_W_per_m2": 54431.16856780218,
+      "surface_flux_FEM_W_per_m2": 54431.16856780149,
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
       "surface_flux_relative_error": 0.9926437858879635,
       "undershoot_K": 0.00014345719716857275,
       "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 297.99985654280283,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 3.17900705759655e-11,
       "mesh_style": "uniform28"
     },
     {
@@ -161,13 +193,17 @@
       "elements": 1344,
       "nodes": 2736,
       "first_radial_spacing_m": 1.364336877796024e-05,
-      "rms_temperature_error_K": 0.019576821272467827,
-      "max_temperature_error_K": 0.03861142265026274,
-      "surface_flux_FEM_W_per_m2": 7455553.100035416,
+      "rms_temperature_error_K": 0.019576821271885394,
+      "max_temperature_error_K": 0.03861142264958062,
+      "surface_flux_FEM_W_per_m2": 7455553.099916175,
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
-      "surface_flux_relative_error": 0.007596316055588286,
-      "undershoot_K": 0.8442211310497783,
+      "surface_flux_relative_error": 0.007596316039473218,
+      "undershoot_K": 0.8442211310486414,
       "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 296.95780096888706,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 2.2737367544323206e-13,
       "mesh_style": "graded"
     }
   ],
@@ -181,13 +217,17 @@
       "elements": 1344,
       "nodes": 2736,
       "first_radial_spacing_m": 1.364336877796024e-05,
-      "rms_temperature_error_K": 0.03577479890843686,
-      "max_temperature_error_K": 0.0633377103176258,
-      "surface_flux_FEM_W_per_m2": 7523279.426032808,
+      "rms_temperature_error_K": 0.035774798907743106,
+      "max_temperature_error_K": 0.06333771031859214,
+      "surface_flux_FEM_W_per_m2": 7523279.425911542,
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
-      "surface_flux_relative_error": 0.01674933202359575,
-      "undershoot_K": 0.8445569137502957,
-      "overshoot_K": 0.0
+      "surface_flux_relative_error": 0.01674933200720705,
+      "undershoot_K": 0.8445569137491589,
+      "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 297.01495630575835,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 1.2789769243681803e-13
     },
     {
       "family": "T6",
@@ -198,13 +238,17 @@
       "elements": 1344,
       "nodes": 2736,
       "first_radial_spacing_m": 1.364336877796024e-05,
-      "rms_temperature_error_K": 0.024592247522087347,
-      "max_temperature_error_K": 0.041419773034022,
-      "surface_flux_FEM_W_per_m2": 7477931.201578225,
+      "rms_temperature_error_K": 0.024592247521487337,
+      "max_temperature_error_K": 0.04141977303356725,
+      "surface_flux_FEM_W_per_m2": 7477931.201458532,
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
-      "surface_flux_relative_error": 0.010620651389575131,
-      "undershoot_K": 0.8443318301225986,
-      "overshoot_K": 0.0
+      "surface_flux_relative_error": 0.010620651373399018,
+      "undershoot_K": 0.8443318301214617,
+      "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 296.9827758370983,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 2.2737367544323206e-13
     },
     {
       "family": "T6",
@@ -215,13 +259,17 @@
       "elements": 1344,
       "nodes": 2736,
       "first_radial_spacing_m": 1.364336877796024e-05,
-      "rms_temperature_error_K": 0.019576821272467827,
-      "max_temperature_error_K": 0.03861142265026274,
-      "surface_flux_FEM_W_per_m2": 7455553.100035416,
+      "rms_temperature_error_K": 0.019576821271885394,
+      "max_temperature_error_K": 0.03861142264958062,
+      "surface_flux_FEM_W_per_m2": 7455553.099916175,
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
-      "surface_flux_relative_error": 0.007596316055588286,
-      "undershoot_K": 0.8442211310497783,
-      "overshoot_K": 0.0
+      "surface_flux_relative_error": 0.007596316039473218,
+      "undershoot_K": 0.8442211310486414,
+      "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 296.95780096888706,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 2.2737367544323206e-13
     },
     {
       "family": "T6",
@@ -232,13 +280,17 @@
       "elements": 1344,
       "nodes": 2736,
       "first_radial_spacing_m": 1.364336877796024e-05,
-      "rms_temperature_error_K": 0.017371692010559138,
-      "max_temperature_error_K": 0.0371840823996763,
-      "surface_flux_FEM_W_per_m2": 7444437.454049624,
+      "rms_temperature_error_K": 0.017371692010053136,
+      "max_temperature_error_K": 0.037184082399107865,
+      "surface_flux_FEM_W_per_m2": 7444437.453930156,
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
-      "surface_flux_relative_error": 0.0060940688318632886,
-      "undershoot_K": 0.8441662837235526,
-      "overshoot_K": 0.0
+      "surface_flux_relative_error": 0.006094068815717635,
+      "undershoot_K": 0.8441662837224158,
+      "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 296.9372846732143,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 6.252776074688882e-13
     }
   ],
   "spatial_refinement": [
@@ -257,7 +309,11 @@
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
       "surface_flux_relative_error": 0.4223600558321643,
       "undershoot_K": 0.6464647658741569,
-      "overshoot_K": 0.0
+      "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 297.35353523412584,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 9.947598300641403e-14
     },
     {
       "family": "T3",
@@ -274,7 +330,11 @@
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
       "surface_flux_relative_error": 0.00743371682076289,
       "undershoot_K": 1.3332421094478377,
-      "overshoot_K": 0.0
+      "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 296.66675789055216,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 4.973799150320701e-13
     },
     {
       "family": "T3",
@@ -291,7 +351,11 @@
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
       "surface_flux_relative_error": 0.005492795514388802,
       "undershoot_K": 1.4275577622250353,
-      "overshoot_K": 0.0
+      "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 296.57244223777496,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 3.126388037344441e-13
     },
     {
       "family": "Q4",
@@ -308,7 +372,11 @@
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
       "surface_flux_relative_error": 0.4220559762422119,
       "undershoot_K": 1.5649363740762965,
-      "overshoot_K": 0.0
+      "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 296.4350636259237,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 8.810729923425242e-13
     },
     {
       "family": "Q4",
@@ -325,7 +393,11 @@
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
       "surface_flux_relative_error": 0.0058495575499044605,
       "undershoot_K": 3.0107988778312915,
-      "overshoot_K": 0.0
+      "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 294.9892011221687,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 2.2737367544323206e-13
     },
     {
       "family": "Q4",
@@ -342,7 +414,11 @@
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
       "surface_flux_relative_error": 0.007150525887087552,
       "undershoot_K": 3.169013197373374,
-      "overshoot_K": 0.0
+      "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 294.8309868026266,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 3.979039320256561e-13
     },
     {
       "family": "T6",
@@ -353,13 +429,17 @@
       "elements": 1056,
       "nodes": 2160,
       "first_radial_spacing_m": 0.00012683492475573654,
-      "rms_temperature_error_K": 0.12266042074680025,
-      "max_temperature_error_K": 0.25405821335192513,
-      "surface_flux_FEM_W_per_m2": 7750370.219395731,
+      "rms_temperature_error_K": 0.12266042074537709,
+      "max_temperature_error_K": 0.2540582133488556,
+      "surface_flux_FEM_W_per_m2": 7750370.219401926,
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
-      "surface_flux_relative_error": 0.047439992224451284,
-      "undershoot_K": 1.0870609898743737,
-      "overshoot_K": 0.0
+      "surface_flux_relative_error": 0.04743999222528854,
+      "undershoot_K": 1.0870609898744306,
+      "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 296.8967839450147,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 3.481659405224491e-13
     },
     {
       "family": "T6",
@@ -370,13 +450,17 @@
       "elements": 1344,
       "nodes": 2736,
       "first_radial_spacing_m": 1.364336877796024e-05,
-      "rms_temperature_error_K": 0.019576821272467827,
-      "max_temperature_error_K": 0.03861142265026274,
-      "surface_flux_FEM_W_per_m2": 7455553.100035416,
+      "rms_temperature_error_K": 0.019576821271885394,
+      "max_temperature_error_K": 0.03861142264958062,
+      "surface_flux_FEM_W_per_m2": 7455553.099916175,
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
-      "surface_flux_relative_error": 0.007596316055588286,
-      "undershoot_K": 0.8442211310497783,
-      "overshoot_K": 0.0
+      "surface_flux_relative_error": 0.007596316039473218,
+      "undershoot_K": 0.8442211310486414,
+      "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 296.95780096888706,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 2.2737367544323206e-13
     },
     {
       "family": "T6",
@@ -387,13 +471,17 @@
       "elements": 1536,
       "nodes": 3120,
       "first_radial_spacing_m": 3.0863091105004514e-06,
-      "rms_temperature_error_K": 0.01554636628537193,
-      "max_temperature_error_K": 0.02665334194574598,
+      "rms_temperature_error_K": 0.015546366285976165,
+      "max_temperature_error_K": 0.02665334194608704,
       "surface_flux_FEM_W_per_m2": 7427256.893603838,
       "surface_flux_exact_W_per_m2": 7399345.3342718445,
       "surface_flux_relative_error": 0.0037721660594369727,
-      "undershoot_K": 0.8144815724894556,
-      "overshoot_K": 0.0
+      "undershoot_K": 0.8144815724857608,
+      "overshoot_K": 0.0,
+      "thermal_scheme": "consistent",
+      "min_temperature_all_steps_K": 297.0682812602107,
+      "max_temperature_all_steps_K": 310.0,
+      "heat_balance_absolute_error_J": 3.979039320256561e-13
     }
   ],
   "coupled_study": [
@@ -404,11 +492,11 @@
       "growth": 1.0,
       "steps": 64,
       "final_time_s": 0.00016,
-      "relative_displacement_difference": 0.4822875106618185,
-      "absolute_RMS_displacement_difference_m": 1.7847159290998397e-06,
+      "relative_displacement_difference": 0.48228751066191033,
+      "absolute_RMS_displacement_difference_m": 1.7847159291001796e-06,
       "Q4_RMS_displacement_m": 3.7005227994620164e-06,
       "Q4_temperature_min_K": 297.96955055513,
-      "T6_temperature_min_K": 297.9811199329664
+      "T6_temperature_min_K": 297.98111993296635
     },
     {
       "subdivisions": 4,
@@ -417,11 +505,11 @@
       "growth": 1.45,
       "steps": 64,
       "final_time_s": 0.00016,
-      "relative_displacement_difference": 0.043558940117023465,
-      "absolute_RMS_displacement_difference_m": 1.7944057910460633e-07,
+      "relative_displacement_difference": 0.043558940088967386,
+      "absolute_RMS_displacement_difference_m": 1.794405789890296e-07,
       "Q4_RMS_displacement_m": 4.119489101950815e-06,
       "Q4_temperature_min_K": 295.47115838983484,
-      "T6_temperature_min_K": 297.05063679648447
+      "T6_temperature_min_K": 297.0506367964839
     },
     {
       "subdivisions": 6,
@@ -430,8 +518,8 @@
       "growth": 1.0,
       "steps": 64,
       "final_time_s": 0.00016,
-      "relative_displacement_difference": 0.4571226523383075,
-      "absolute_RMS_displacement_difference_m": 1.6368978911982271e-06,
+      "relative_displacement_difference": 0.4571226523382615,
+      "absolute_RMS_displacement_difference_m": 1.6368978911980624e-06,
       "Q4_RMS_displacement_m": 3.5808724044302908e-06,
       "Q4_temperature_min_K": 297.9725462636124,
       "T6_temperature_min_K": 297.9812231137193
@@ -443,11 +531,11 @@
       "growth": 1.45,
       "steps": 64,
       "final_time_s": 0.00016,
-      "relative_displacement_difference": 0.03649787785351038,
-      "absolute_RMS_displacement_difference_m": 1.4873582385434783e-07,
+      "relative_displacement_difference": 0.03649787786614119,
+      "absolute_RMS_displacement_difference_m": 1.487358239058208e-07,
       "Q4_RMS_displacement_m": 4.0751910138808896e-06,
       "Q4_temperature_min_K": 295.47007382888495,
-      "T6_temperature_min_K": 297.0505526166746
+      "T6_temperature_min_K": 297.0505526166757
     },
     {
       "subdivisions": 8,
@@ -456,11 +544,11 @@
       "growth": 1.0,
       "steps": 64,
       "final_time_s": 0.00016,
-      "relative_displacement_difference": 0.44522551307186553,
-      "absolute_RMS_displacement_difference_m": 1.5714709708429569e-06,
+      "relative_displacement_difference": 0.4452255130718721,
+      "absolute_RMS_displacement_difference_m": 1.57147097084298e-06,
       "Q4_RMS_displacement_m": 3.5296067379438334e-06,
       "Q4_temperature_min_K": 297.9715513768792,
-      "T6_temperature_min_K": 297.9795817617483
+      "T6_temperature_min_K": 297.97958176174825
     },
     {
       "subdivisions": 8,
@@ -469,11 +557,11 @@
       "growth": 1.45,
       "steps": 64,
       "final_time_s": 0.00016,
-      "relative_displacement_difference": 0.03492751578322073,
-      "absolute_RMS_displacement_difference_m": 1.416553031161874e-07,
+      "relative_displacement_difference": 0.03492751578040932,
+      "absolute_RMS_displacement_difference_m": 1.416553031047852e-07,
       "Q4_RMS_displacement_m": 4.055693625489362e-06,
       "Q4_temperature_min_K": 295.4698533142792,
-      "T6_temperature_min_K": 297.05018097596064
+      "T6_temperature_min_K": 297.0501809759599
     }
   ],
   "limitations": [
