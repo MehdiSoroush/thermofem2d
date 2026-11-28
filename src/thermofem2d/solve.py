@@ -6,7 +6,8 @@ from .geometry import make_mesh,Mesh
 from .fem import (assemble_thermal,assemble_elastic,boundary_load,
                   prescribed_temperature,prescribed_displacements,
                   solve_dirichlet,stresses)
-from .element import TRIANGLE_QUADRATURE,shape_and_gradients,element_type_for_mesh
+from .element import (TRIANGLE_QUADRATURE, integration_rule, shape_and_gradients,
+                      element_type_for_mesh)
 
 
 @dataclass
@@ -34,10 +35,11 @@ def _heat_load(mesh,material,analysis):
         raise ValueError("nonfinite volumetric heat source")
     if Q:
         kind=element_type_for_mesh(mesh)
+        rule=integration_rule(mesh)
         for tri in mesh.elements:
-            p=mesh.nodes[tri[:3]]
+            p=mesh.nodes[tri[:3]] if rule is TRIANGLE_QUADRATURE else mesh.nodes[tri]
             fe=np.zeros(len(tri))
-            for r,s,w in TRIANGLE_QUADRATURE:
+            for r,s,w in rule:
                 N,_,area=shape_and_gradients(p,kind,r,s)
                 fe+=material["thickness"]*Q*area*w*N
             loads[tri]+=fe
@@ -94,9 +96,11 @@ def solve_model(config:dict)->Solution:
         temp=solve_dirichlet(K,fth,fixedT)
         history=np.array([temp.copy()]);times=np.array([0.0])
     elif mode=="transient":
-        dt=float(analysis["time_step"]);n=int(analysis["steps"])
-        if not np.isfinite(dt) or dt<=0 or n<1 or n>10000 or n!=analysis["steps"]:
-            raise ValueError("time step must be positive and step count must be 1..10000")
+        dt=float(analysis["time_step"])
+        n=analysis["steps"]
+        if (not np.isfinite(dt) or dt<=0 or isinstance(n,bool)
+                or not isinstance(n,int) or not 1<=n<=10000):
+            raise ValueError("time step must be positive and step count must be an integer from 1 to 10000")
         temp=initial_temperature_field(mesh,mat,analysis)
         if not np.all(np.isfinite(temp)):
             raise ValueError("invalid initial temperature")
@@ -115,6 +119,8 @@ def solve_model(config:dict)->Solution:
             rhs=C@temp+dt*fth
             if free.size:
                 temp[free]=factor(rhs[free]-Afc@temp[ids])
+            if not np.all(np.isfinite(temp)):
+                raise ValueError("transient heat solution contains nonfinite values")
             history[i]=temp
     else:
         raise ValueError("thermal_mode must be 'steady' or 'transient'")

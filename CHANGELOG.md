@@ -1,5 +1,13 @@
 # Change history
 
+## 0.8.1 — Numerical robustness and reproducibility
+
+- Improved scale-aware affine and curved element calculations, volumetric heat-source integration, and input validation.
+- Strengthened independent Q4, thermal-shock, monotone-reference and coupled-energy verification safeguards.
+- Corrected command-line exit status, version metadata and Streamlit result persistence; added connectivity and transient temperature exports.
+- Refined scientific documentation and replaced automatic result publication with reviewable full-inventory regeneration.
+- Documented integrated regression and regeneration evidence; external physical validation and continuum peak-stress convergence remain outstanding.
+
 ## 0.8.0 — November 2026 (circular-hole and curved T6 research verification)
 
 - Added a standalone circular-hole geometry utility with eccentric-hole placement, T3 polygonal boundaries, and conforming quadratic T6 geometric edges.
@@ -24,14 +32,14 @@
 - Added independent post-processing of mechanical kinetic energy, strain energy, quadratic thermal perturbation energy, thermal boundary reaction power, conductivity loss, backward-Euler numerical damping, and mixed-time coupling correction.
 - Added analytic adiabatic tensile-strain cooling sign benchmark and tests covering T3, T6 and independently assembled Q4 for both consistent and monotone thermal schemes.
 - Recorded 64-to-2048-step time refinements exposing severe discretization sensitivity of sub-reference temperatures despite closure of the discrete energy identity.
-- Retained the previous production solver API and numerical kernels; no claim of independently validated coupled thermal-shock design predictions.
+- Retained the previous production solver API and numerical kernels; independent validation of coupled thermal-shock design predictions remained outstanding.
 
 ## 0.6.0 — 13 November 2026 (continuum-manufactured coupled transient verification)
 
 - Added analytically derived strong-form coupled continuum body forces and heat sources for a smooth quadratic-in-space exact solution; implemented a dedicated all-boundary time-dependent Dirichlet verification harness for T3, T6 and independently assembled Q4.
 - Added a nonzero-acceleration variant to exercise consistent structural inertia as well as thermal strain-rate feedback; added a feedback-disabled negative control.
 - Measured convergent T3/Q4 spatial RMS errors and T6 recovery of exactly representable quadratic fields to numerical precision.
-- Investigated the earlier abrupt-load T6/Q4 discrepancy separately: static differences shrink below 1%, but the short-time dynamic difference persists under time-step refinement; no unverified resolution claimed.
+- Investigated the earlier abrupt-load T6/Q4 discrepancy separately: static differences shrink below 1%, but the short-time dynamic difference persists under time-step refinement; the discrepancy remained unresolved at this milestone.
 - Added reproducible error/diagnostic CSVs and scientific plots, dedicated tests, CI regeneration, and transparent methodology.
 - Corrected the stale package `__version__` string and added a version-consistency check.
 
@@ -82,7 +90,7 @@
 - Added transient diffusion energy-decay verification, CLI/export and plotting tests (27 passing numerical/post-processing tests).
 - Added Fourier heat-flux recovery and raw element CSV, magnified deformed-mesh visualization, and a six-panel results overview.
 - Introduced a Streamlit end-to-end smoke test, subsequently incorporated into the GitHub Actions workflow.
-- Preserved transparent scope: T3, one-way heat-to-mechanics coupling, quasi-static plane stress; historical T6 two-way coupling not yet recovered.
+- Retained the documented scope: T3, one-way heat-to-mechanics coupling, quasi-static plane stress; historical T6 two-way coupling not yet recovered.
 
 ## v0.1.0 — 12 November 2026
 

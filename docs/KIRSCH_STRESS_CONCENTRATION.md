@@ -116,7 +116,7 @@ The script writes the complete mesh-by-mesh records to `results/verification/kir
 - **Verified within this contribution:** isotropic plane-stress Kirsch formulas, a compatible displacement reference, exact-Dirichlet exterior boundary reproduction, one-sided T3/T6 hole-stress recovery, sampled stress/displacement convergence, and two finite-width traction studies.
 - **Not established:** certified continuous peak stress, uniformly controlled local element size across different width ratios, independent external-FEM agreement for these exact geometries, yield/fatigue/fracture predictions, orthotropic circular-hole solutions, transient curved-hole thermoelasticity, or temperature-dependent constitutive behavior.
 - **Geometric qualification:** the T6 boundary is a quadratic approximation to a circle, and the analytic reference is not imposed on that approximated curve exactly except at interpolation nodes. Boundary stress is a sensitive postprocessed derivative and converges more slowly than displacement.
-- **Use restriction:** results remain a research verification example, not a safety factor or a design allowables determination. Historical 2016 coursework computations have not been reproduced.
+- **Use restriction:** results remain a research verification example, not a safety factor or a design allowables determination. Historical 2016 numerical results have not been reproduced.
 
 ## Analytical and methodological references
 

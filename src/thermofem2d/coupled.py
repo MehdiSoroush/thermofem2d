@@ -139,7 +139,7 @@ def solve_coupled_dynamic(config):
     theta = initT - mat["T_ref"]
     for i, T in fixedT.items():
         theta[i] = T-mat["T_ref"]
-    # Initial acceleration is consistent with moment balance on unconstrained
+    # Initial acceleration is consistent with momentum balance on unconstrained
     # DOFs. Prescribed displacement values are constant, so a_fixed=0.
     initial_rhs = f_mech + G@theta - Ku@u
     accel = np.zeros(nu)

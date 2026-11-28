@@ -73,7 +73,7 @@ Two additional diagnostics were performed on the original load case with matched
 - In the **static elasticity** limit with the same 2 MPa top traction at reference temperature, the relative RMS displacement difference falls from **1.03% (4 subdivisions)** to **0.44% (12 subdivisions)**. That supports both spatial stiffness implementations for this much simpler problem.
 - In the **short-time dynamic** problem at 4 subdivisions, refining the timestep from **8 to 64 steps over the same 0.16 ms** changes the relative RMS T6/Q4 difference from **64.0% to 66.6%**, rather than driving it toward zero. At 6 subdivisions, the analogous difference remains around **62–63%**.
 
-**Interpretation:** A large discrepancy persists between low-order Q4 and higher-order T6 for the under-resolved abruptly excited transient. Reducing only the time step is not sufficient. Spatial wave dispersion, unresolved high-frequency modes, and effective initial-load regularity are plausible contributors. Their relative importance is **not yet identified**. The figures do not establish that one code is correct and the other wrong in that regime.
+**Interpretation:** A large discrepancy persists between low-order Q4 and higher-order T6 for the under-resolved abruptly excited transient. Reducing only the time step is not sufficient. Spatial wave dispersion, unresolved high-frequency modes, and effective initial-load regularity are plausible contributors. Their relative importance is **not yet identified**. The cross-discretization differences do not establish the accuracy of either approximation in this regime.
 
 ![Static Q4–T6 comparison](../results/verification/q4_t6_static_comparison.png)
 
@@ -99,4 +99,4 @@ Generated in `results/verification/`: `coupled_manufactured_convergence.csv`, `c
 4. Investigate hole-corner stress singularities with geometry appropriate to the physical problem, rather than interpreting raw centroid maxima as converged design stresses.
 5. Extend production model configuration to time-dependent mechanical/thermal boundary conditions **only after** their formulation and validation are designed.
 
-The original Persian coursework reports a three-field coupled T6 formulation. This release verifies the **2026 reduced plane-stress Python implementation**, not an exact transcription or independent reconstruction of the original 2016 numerical solution.
+The 2016 study formulated a coupled three-field T6 element. This benchmark verifies the independently developed 2026 reduced plane-stress Python implementation; reproduction of the original numerical solution remains outstanding.

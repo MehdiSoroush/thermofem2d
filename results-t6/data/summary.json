@@ -1,15 +1,15 @@
 {
-  "version": "0.3.0",
+  "version": "0.8.1",
   "source_config": "examples/steady_plate_t6.json",
   "nodes": 1360,
   "element_type": "T6",
   "plate_material_area_m2": 3.952,
-  "max_element_heat_flux_W_per_m2": 3265.556840884025,
+  "max_element_heat_flux_W_per_m2": 3265.5568408844942,
   "elements": 640,
   "temperature_min_K": 298.0,
   "temperature_max_K": 380.0,
-  "max_displacement_m": 0.001534740992564749,
-  "max_element_centroid_von_mises_Pa": 85643352.40274526,
+  "max_displacement_m": 0.0015347409925647393,
+  "max_element_centroid_von_mises_Pa": 85643352.40274549,
   "analysis_type": "one-way thermal to quasi-static plane stress",
-  "validation_status": "analytical and manufactured-solution tests; original 2016 coupled outputs not recovered"
+  "validation_status": "Research computation; see documented verification scope and limitations."
 }

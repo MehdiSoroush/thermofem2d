@@ -41,10 +41,10 @@ def has_curved_elements(mesh, *, atol=1e-12):
         return False
     e=mesh.elements
     corners=mesh.nodes[e[:,[0,1,1,2,2,0]]].reshape(-1,3,2,2)
-    expected=corners.mean(axis=2)
     actual=mesh.nodes[e[:,3:]]
-    span=max(1.0,float(np.max(np.ptp(mesh.nodes,axis=0))))
-    return bool(np.max(np.abs(expected-actual))>atol*span)
+    deviation=0.5*((actual-corners[:,:,0])+(actual-corners[:,:,1]))
+    span=np.max(np.ptp(mesh.nodes[e],axis=1),axis=1)
+    return bool(np.any(np.max(np.abs(deviation),axis=(1,2))>atol*span))
 
 
 def integration_rule(mesh):
@@ -78,9 +78,11 @@ def shape_and_gradients(vertices: np.ndarray, element_type: str, r: float, s: fl
     # The T6 field has six basis functions even when supplied with three
     # corner coordinates. Only the geometric Jacobian then remains affine.
     geom_grad=dN_ref if len(x)==len(N) else dL
-    jac=x.T@geom_grad
+    # The Jacobian and degeneracy criterion must be independent of translation
+    # and of the absolute length unit used for the element.
+    jac=(x-x[0]).T@geom_grad
     det=float(np.linalg.det(jac))
-    scale=max(1.0,float(np.max(np.abs(x))))
+    scale=float(np.max(np.ptp(x,axis=0)))
     if not np.isfinite(det) or det <= 1e-14*scale*scale:
         raise ValueError("nonpositive or degenerate isoparametric Jacobian")
     dN=dN_ref@np.linalg.inv(jac)

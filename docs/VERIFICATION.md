@@ -19,12 +19,12 @@ Run `python -m pytest -q` to reproduce automated verification. A separate `pytho
 
 - Plate: 2 m × 2 m, thickness 1 m (numerical benchmark thickness; not a practical design assumption).
 - Hole: 0.24 m × 0.20 m, centered.
-- Steel-like coefficients follow the original coursework appendix, with `T_ref = 298 K`.
+- Steel-like coefficients follow the 2016 study, with `T_ref = 298 K`.
 - Left edge at 380 K; right edge at 298 K; top/bottom/hole insulated.
 - Mechanical rollers: left edge `ux=0`, bottom edge `uy=0`.
 - Plane-stress quasi-static deformation, no imposed mechanical traction.
 
-**All numerical results and pictures are newly generated demonstration outputs.** They are not the historical 2016 report's results. The largest element-centroid von Mises stress is not a converged structural design limit, particularly where mixed constraints and corners create local gradients.
+All numerical results and figures were computed for the 2026 verification model. The largest element-centroid von Mises stress is not a converged structural design limit, particularly where mixed constraints and corners create local gradients.
 
 ## Validation gaps
 
@@ -135,7 +135,7 @@ freedom, maximum displacement, and **unconverged centroid stress maxima**.
 Higher-order interpolation is not automatically a guarantee of a converged
 peak stress, especially at corners and near mixed boundary constraints.
 
-All test data and comparison plots are newly computed for the 2026 model.
+All test data and comparison plots correspond to the 2026 model.
 The original 2016 coupled T6 problem has **not** been reproduced.
 
 

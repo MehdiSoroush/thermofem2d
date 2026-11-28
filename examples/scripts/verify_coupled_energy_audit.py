@@ -1,8 +1,7 @@
 """Reproduce the v0.7 coupled energy balance and cooling sign study.
 
-This numerical verification is not a publication release. The semi-discrete
-operator and mixed time integrator are inherited from the existing
-research harness. No public GitHub modifications are made.
+The energy budget is evaluated using the semi-discrete operators and mixed
+time integration of the coupled-wave verification harness.
 """
 from pathlib import Path
 import csv
