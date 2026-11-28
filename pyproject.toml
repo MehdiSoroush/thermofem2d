@@ -17,7 +17,7 @@ dev = ["pytest>=7.4"]
 app = ["streamlit>=1.35"]
 
 [project.scripts]
-thermofem2d = "thermofem2d.cli:main"
+thermofem2d = "thermofem2d.cli:console_main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

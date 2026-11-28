@@ -45,3 +45,19 @@ def test_ui_can_select_two_way_coupling():
     at.button[0].click().run()
     assert not at.exception
     assert len(at.success) >= 1
+
+
+def test_ui_preserves_results_on_rerun_and_invalidates_changed_inputs():
+    app = Path(__file__).resolve().parents[1] / 'app.py'
+    at = AppTest.from_file(str(app), default_timeout=120).run()
+    sliders = {x.label: x for x in at.slider}
+    sliders['Boundary subdivisions per side'].set_value(4).run()
+    sliders = {x.label: x for x in at.slider}
+    sliders['Radial subdivisions'].set_value(4).run()
+    at.button[0].click().run()
+    assert not at.exception and len(at.success) >= 1
+    at.run()
+    assert not at.exception and len(at.success) >= 1
+    sliders = {x.label: x for x in at.slider}
+    sliders['Radial subdivisions'].set_value(5).run()
+    assert not at.exception and len(at.success) == 0
