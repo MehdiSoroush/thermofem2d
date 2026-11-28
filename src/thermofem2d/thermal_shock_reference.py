@@ -30,7 +30,7 @@ def thermal_diffusivity(mat: Mapping) -> float:
 
 def penetration_length(mat, t: float, fraction: float = .01) -> float:
     """Distance for a semi-infinite temperature step to decay to fraction."""
-    if not (t>0 and 0<fraction<1):
+    if not (np.isfinite(t) and t>0 and 0<fraction<1):
         raise ValueError('t>0 and 0<fraction<1 required')
     return 2*np.sqrt(thermal_diffusivity(mat)*t)*erfcinv(fraction)
 
@@ -38,13 +38,20 @@ def penetration_length(mat, t: float, fraction: float = .01) -> float:
 def halfspace_temperature(depth, t, mat, *, ambient=298., hot=310.):
     """Exact 1-D semi-infinite step solution at distance >=0 from hot face."""
     depth=np.asarray(depth,dtype=float)
-    if np.any(depth<0) or not np.all(np.isfinite(depth)) or not t>0:
-        raise ValueError('depth must be nonnegative, finite, and t>0')
+    if (np.any(depth<0) or not np.all(np.isfinite(depth))
+            or not np.isfinite(t) or t<=0):
+        raise ValueError('depth must be nonnegative and finite; t must be positive and finite')
+    if not np.all(np.isfinite([ambient,hot])):
+        raise ValueError('boundary and initial temperatures must be finite')
     return ambient+(hot-ambient)*erfc(depth/(2*np.sqrt(thermal_diffusivity(mat)*t)))
 
 
 def halfspace_surface_flux(t, mat, *, ambient=298., hot=310.):
     """Heat influx into the solid, W/m^2; positive for a hot surface."""
+    if not np.isfinite(t) or t<=0:
+        raise ValueError('t must be positive and finite')
+    if not np.all(np.isfinite([ambient,hot])):
+        raise ValueError('boundary and initial temperatures must be finite')
     return float(mat['conductivity'])*(hot-ambient)/np.sqrt(
         np.pi*thermal_diffusivity(mat)*t)
 
@@ -108,6 +115,8 @@ class ThermalShockResult:
     boundary_energy_input_J: float = float('nan')
     stored_energy_change_J: float = float('nan')
     heat_balance_absolute_error_J: float = float('nan')
+    ambient_temperature_K: float = 298.
+    surface_temperature_K: float = 310.
 
 
 
@@ -133,6 +142,8 @@ def solve_thermal_shock(config: Mapping, family: str, *, growth=1.,
         raise ValueError('steps must be positive integer')
     if not np.isfinite(final_time) or final_time<=0:
         raise ValueError('final_time must be positive finite')
+    if not np.all(np.isfinite([ambient,hot])):
+        raise ValueError('boundary and initial temperatures must be finite')
     g=config['geometry']; mat=config['material']
     if thermal_scheme not in ('consistent', 'monotone'):
         raise ValueError('thermal_scheme must be consistent or monotone')
@@ -149,7 +160,7 @@ def solve_thermal_shock(config: Mapping, family: str, *, growth=1.,
     for label,value in [('left',hot),('right',ambient)]:
         for i in mesh.node_sets[label]:
             i=int(i)
-            if i in fixed and abs(fixed[i]-value)>1e-11:
+            if i in fixed and abs(fixed[i]-(value-ambient))>1e-11:
                 raise ValueError('inconsistent thermal boundary at shared node')
             fixed[i]=value-ambient
     fidx=np.array(sorted(fixed),dtype=int)
@@ -195,7 +206,9 @@ def solve_thermal_shock(config: Mapping, family: str, *, growth=1.,
                               float(gradient),float(max(theta+ambient)),
                               float(min(theta+ambient)),thermal_scheme,
                               global_min,global_max,total_boundary_energy,
-                              stored_energy,abs(total_boundary_energy-stored_energy))
+                              stored_energy,abs(total_boundary_energy-stored_energy),
+                              ambient_temperature_K=float(ambient),
+                              surface_temperature_K=float(hot))
 
 
 def radial_path(mesh, family, geom):
@@ -248,13 +261,18 @@ def extract_profile(result: ThermalShockResult, geom, distances):
     return (1-s)*(1-2*s)*value[j]+4*s*(1-s)*midval[j]+s*(2*s-1)*value[j+1]
 
 
-def shock_error(result, config, *, final_time=1.6e-4, depth_max=.00025):
-    """RMS and maximum errors over fixed physical depths near mid left edge."""
+def shock_error(result, config, *, final_time=None, depth_max=.00025):
+    """Compare with the half-space solution for the recorded simulation conditions."""
+    time=float(result.times[-1])
+    if final_time is not None and not np.isclose(final_time,time,rtol=1e-12,atol=0):
+        raise ValueError('reference time must match the simulated final time')
+    ambient=result.ambient_temperature_K
+    hot=result.surface_temperature_K
     distances=np.linspace(0,depth_max,101)
-    ref=halfspace_temperature(distances,final_time,config['material'])
+    ref=halfspace_temperature(distances,time,config['material'],ambient=ambient,hot=hot)
     approx=extract_profile(result,config['geometry'],distances)
     delta=approx-ref
-    flux_exact=halfspace_surface_flux(final_time,config['material'])
+    flux_exact=halfspace_surface_flux(time,config['material'],ambient=ambient,hot=hot)
     flux_fem=-float(config['material']['conductivity'])*result.surface_gradient_K_per_m
     return {'family':result.family,'growth':result.growth,'subdivisions':config['geometry']['per_side'],
             'radial':config['geometry']['radial'],'steps':len(result.times)-1,
@@ -264,9 +282,10 @@ def shock_error(result, config, *, final_time=1.6e-4, depth_max=.00025):
             'max_temperature_error_K':float(np.max(abs(delta))),
             'surface_flux_FEM_W_per_m2':flux_fem,
             'surface_flux_exact_W_per_m2':flux_exact,
-            'surface_flux_relative_error':abs(flux_fem-flux_exact)/abs(flux_exact),
-            'undershoot_K':max(0.,298.-result.min_temperature_K),
-            'overshoot_K':max(0.,result.max_temperature_K-310.),
+            'surface_flux_relative_error':(abs(flux_fem-flux_exact)/abs(flux_exact)
+                                            if flux_exact != 0 else float('nan')),
+            'undershoot_K':max(0.,min(ambient,hot)-result.min_temperature_K),
+            'overshoot_K':max(0.,result.max_temperature_K-max(ambient,hot)),
             'thermal_scheme':result.thermal_scheme,
             'min_temperature_all_steps_K':result.min_temperature_all_steps_K,
             'max_temperature_all_steps_K':result.max_temperature_all_steps_K,
