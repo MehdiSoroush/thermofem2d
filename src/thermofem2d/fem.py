@@ -96,8 +96,12 @@ def solve_dirichlet(A:csr_matrix, rhs:np.ndarray, fixed:dict[int,float]):
     n=A.shape[0]
     if A.shape!=(n,n) or rhs.shape!=(n,):
         raise ValueError("incompatible matrix or right-hand side size")
+    if not np.all(np.isfinite(A.data)) or not np.all(np.isfinite(rhs)):
+        raise ValueError("matrix and right-hand side must be finite")
     if not fixed:
         raise ValueError("at least one essential boundary constraint is required")
+    if not all(np.isfinite(v) for v in fixed.values()):
+        raise ValueError("prescribed values must be finite")
     ids=np.array(sorted(fixed),dtype=int)
     if ids.min()<0 or ids.max()>=n:
         raise ValueError("constrained DOF is outside the system")
@@ -157,8 +161,9 @@ def assemble_elastic(mesh:Mesh, mat:Mapping, temperature:np.ndarray, tractions=N
     at each integration point, not replaced by their nodal arithmetic mean.
     """
     _validate_material(mat)
-    if temperature.shape!=(len(mesh.nodes),):
-        raise ValueError("temperature vector shape mismatch")
+    temperature=np.asarray(temperature,dtype=float)
+    if temperature.shape!=(len(mesh.nodes),) or not np.all(np.isfinite(temperature)):
+        raise ValueError("expected one finite temperature per mesh node")
     kind=element_type_for_mesh(mesh)
     D=plane_stress_matrix(mat["E"],mat["nu"])
     rows=[];cols=[];vals=[]
@@ -183,6 +188,13 @@ def assemble_elastic(mesh:Mesh, mat:Mapping, temperature:np.ndarray, tractions=N
 
 def stresses(mesh:Mesh,mat:Mapping,temperature:np.ndarray,displacement:np.ndarray):
     """Raw element-centroid stress (not nodally averaged or extrapolated)."""
+    _validate_material(mat)
+    temperature=np.asarray(temperature,dtype=float)
+    displacement=np.asarray(displacement,dtype=float)
+    if temperature.shape!=(len(mesh.nodes),) or not np.all(np.isfinite(temperature)):
+        raise ValueError("expected one finite temperature per mesh node")
+    if displacement.shape!=(2*len(mesh.nodes),) or not np.all(np.isfinite(displacement)):
+        raise ValueError("expected two finite displacement components per mesh node")
     D=plane_stress_matrix(mat["E"],mat["nu"])
     kind=element_type_for_mesh(mesh)
     sigma=np.empty((len(mesh.elements),3))
