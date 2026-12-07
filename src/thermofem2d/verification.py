@@ -31,8 +31,8 @@ def solve_semidiscrete_ode(config: Mapping, times, *, rtol=2e-10, atol=1e-11):
     """High-accuracy method-of-lines reference using adaptive DOP853.
 
     Only supports the currently implemented constant Dirichlet conditions,
-    constant loads, zero initial displacement/velocity and constant initial
-    temperature. The 1st-order ODE is assembled *independently of the
+    constant loads, zero initial displacement/velocity and scalar or affine
+    initial temperature. The 1st-order ODE is assembled *independently of the
     production Newmark/BE step formulation*.
 
     A strong temporal check, but it shares FEM element matrices and geometry.
@@ -100,6 +100,10 @@ def solve_semidiscrete_ode(config: Mapping, times, *, rtol=2e-10, atol=1e-11):
             d[2*k:]=sT.solve((q-Kt@th-H@v)[tf])
         return d
 
+    if not len(init):
+        u,v,theta=full(init)
+        return ODEReference(t,np.tile(theta+m['T_ref'],(len(t),1)),
+                            np.tile(u,(len(t),1)),np.tile(v,(len(t),1)),0.0)
     solution=solve_ivp(deriv,(t[0],t[-1]),init,method='DOP853',t_eval=t,
                        rtol=rtol,atol=atol)
     if not solution.success or len(solution.t)!=len(t):
@@ -142,8 +146,13 @@ def insulated_energy_audit(config: Mapping, result) -> EnergyAudit:
     not an assertion of exact stepwise conservation.
     """
     a=config['analysis']; mat=config['material']
-    if a.get('thermoelastic_mode')!='coupled_dynamic' or not a.get('thermoelastic_feedback',True):
+    if (a.get('thermoelastic_mode')!='coupled_dynamic'
+            or a.get('thermal_mode')!='transient'
+            or a.get('thermoelastic_feedback',True) is not True
+            or not result.two_way_feedback):
         raise ValueError('audit requires fully coupled transient dynamics')
+    if not np.isfinite(mat['T_ref']) or mat['T_ref']<=0:
+        raise ValueError('audit requires positive finite reference temperature')
     if a.get('temperature_bc',{}) or a.get('inward_heat_flux',{}) or a.get('traction_bc',{}):
         raise ValueError('audit requires insulated thermal boundary and zero mechanical traction')
     if float(a.get('volumetric_heat_source',0.))!=0:
@@ -156,9 +165,16 @@ def insulated_energy_audit(config: Mapping, result) -> EnergyAudit:
     Ku,_=assemble_elastic(mesh,mat,np.full(len(mesh.nodes),mat['T_ref']))
     M,_=assemble_inertia_coupling(mesh,mat)
     Kt,Ct=assemble_thermal(mesh,mat)
-    U=result.displacement_history
-    V=result.velocity_history
-    theta=result.temperature_history-mat['T_ref']
+    U=np.asarray(result.displacement_history,dtype=float)
+    V=np.asarray(result.velocity_history,dtype=float)
+    theta=np.asarray(result.temperature_history,dtype=float)-mat['T_ref']
+    times=np.asarray(result.times,dtype=float)
+    n=len(mesh.nodes)
+    if (times.ndim!=1 or len(times)<2 or np.any(np.diff(times)<=0)
+            or U.shape!=(len(times),2*n) or V.shape!=U.shape
+            or theta.shape!=(len(times),n)
+            or not all(np.all(np.isfinite(x)) for x in (times,U,V,theta))):
+        raise ValueError('invalid or nonfinite state histories')
     e_mech=np.array([.5*(v@(M@v)+u@(Ku@u)) for u,v in zip(U,V)])
     e_thermal=np.array([.5*(x@(Ct@x))/mat['T_ref'] for x in theta])
     d=np.array([(x@(Kt@x))/mat['T_ref'] for x in theta])

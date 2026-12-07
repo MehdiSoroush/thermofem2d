@@ -89,7 +89,7 @@ Here the initial discrete state includes the imposed temperature at essential bo
 
 ## 5. Coupled thermoelastic comparison and its limitation
 
-The modified T6-node reference retains a quadratic displacement field but uses a piecewise-linear thermal field on the four subtriangles. Its coupling matrix is integrated with the **same P1 thermal interpolation** and the parent T6 mechanical strain interpolation; the reciprocal thermal feedback matrix remains \(T_0\mathbf G^\mathsf T\). The original high-order T6 thermal coupling has not been silently reused as though the thermal interpolation were unchanged.
+The modified T6-node reference retains a quadratic displacement field but uses a piecewise-linear thermal field on the four subtriangles. Its coupling matrix is integrated with the **same P1 thermal interpolation** and the parent T6 mechanical strain interpolation; the reciprocal thermal feedback matrix remains \(T_0\mathbf G^\mathsf T\). The thermal coupling operator is therefore consistent with the modified interpolation space.
 
 | Perimeter subdivisions | Radial layers | Steps | Q4–T6 relative displacement difference: consistent | Monotone thermal reference |
 |--:|--:|--:|--:|--:|

@@ -1,7 +1,7 @@
 """Reproduce exact-solution benchmarks for the T3 heat solver.
 
 Run from repo root: python examples/scripts/verify_manufactured.py
-No historical coursework results are used as numerical ground truth here.
+The analytical manufactured solution defines the reference field.
 """
 import csv
 import json
@@ -47,7 +47,7 @@ def benchmark(outdir=Path('results/verification')):
            title='Manufactured heat-conduction benchmark: T = 320 + 12(x² + y²)')
     ax.grid(True,which='both',alpha=.25);ax.legend()
     fig.savefig(out/'quadratic_heat_convergence.png',dpi=180);plt.close(fig)
-    result={'verification':'analytical manufactured solution, not archival Abaqus',
+    result={'verification':'analytical manufactured solution',
             'exact_temperature':'T(x,y)=320+12*(x^2+y^2) K',
             'volumetric_source_W_per_m3':-4*a*mat['conductivity'],
             'temperature_dirichlet_boundary':'all outer and hole boundaries',

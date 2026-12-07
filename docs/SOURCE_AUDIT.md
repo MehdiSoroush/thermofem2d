@@ -1,10 +1,10 @@
-# Source audit: 2016 coursework versus the modern implementation
+# Research provenance and historical formulation
 
-## Historical source available
+## Original research documentation
 
-Original Persian report: *Finite Element Methods coursework project: Thermoelasticity of a square plate with a square opening, MATLAB*, summer 1395 (2016), 39 PDF pages. It has an incomplete MATLAB appendix. The document is not included in the public repository.
+The 2016 finite element study, *Thermoelasticity of a Square Plate with a Square Opening*, is documented in a 39-page report with a partial MATLAB appendix.
 
-## What is directly supported by the surviving report
+## Documented formulation and numerical parameters
 
 - The title and figure identify a square plate with a square/rectangular central opening, a thermal boundary-value problem and mechanical surface tractions.
 - The mathematical exposition proposes a **classical coupled thermoelastic** formulation. Its governing equations include dynamic momentum balance and thermal strain-rate feedback into the heat equation.
@@ -13,30 +13,24 @@ Original Persian report: *Finite Element Methods coursework project: Thermoelast
 - The appendix shows an initial geometry of square outer bounds x,y∈[-1,1] and half-hole dimensions `a = 0.12`, `b = 0.10`, and a code fragment assembling thermal/mechanical matrices.
 - The surviving code ends during boundary-condition specification, before final load assembly, initial conditions, time marching, numerical results and complete post-processing are shown.
 
-## Source ambiguities requiring audit
+## Limitations of historical numerical reproduction
 
-1. Element interpolation, ordering, Jacobians and quadrature in original code require mathematical re-derivation and matrix-level checks.
-2. Original material use of 3D Lamé constants must be reconciled with a consistent 2D **plane-strain/plane-stress** reduction.
-3. Original dimensional interpretation of unit-thickness and coordinates must be checked before reproducing any physical numerical output.
+1. Historical interpolation, node ordering, Jacobians and quadrature remain subject to independent derivation and matrix-level verification.
+2. The historical three-dimensional Lamé representation does not uniquely establish the two-dimensional constitutive reduction.
+3. The dimensional interpretation of thickness and coordinates requires verification before historical numerical results can be reproduced.
 4. Historical tractions and thermal boundary conditions are not sufficiently specified by the surviving final script fragment for an exact run.
-5. The thermomechanical feedback term in the temperature equation cannot be considered reproduced by a sequential thermal-then-mechanical solver.
+5. Sequential thermal and mechanical solution does not reproduce reciprocal strain-rate feedback in the heat equation.
 
 ## Explicit scope of v0.2.0
 
-The solver now supports conforming T3 and straight-sided quadratic T6 elements, Fourier conductivity/capacity matrices, a steady/transient heat equation, and one-way quasi-static plane-stress thermal loading. **The T6 elements are newly derived one-way 2026 implementations, not the coupled 18-field-dof original formulation.** The current example boundary conditions and heating history are **new demonstration inputs** chosen to produce a testable baseline; they are not recovered 2016 cases. No claim of experimental or Abaqus validation is made.
+Version 0.2.0 introduced conforming T3 and affine T6 elements, Fourier conductivity and capacity matrices, steady and transient conduction, and sequential quasi-static plane-stress thermoelasticity. Its independently derived T6 formulation differs from the historical coupled element with 18 degrees of freedom. The prescribed boundary conditions and thermal histories define independent verification cases. Experimental and Abaqus comparisons were not completed for this baseline.
 
-## Source material handling
-
-The original Persian report and its incomplete MATLAB appendix remain private. Public files independently describe the mathematics, provenance, and computed results without reproducing the archival manuscript.
-
-
-## v0.3 distinction: source equations versus reconstructed software
+## Version 0.3 constitutive and numerical formulation
 
 The archival manuscript's printed equations (21) and (22) are the classical
 momentum and heat equations, including inertia and thermoelastic strain-rate
 feedback, using the three-dimensional coefficient
-`beta=alpha*(3*lambda+2*mu)`. The present v0.3 solver assembles a *new*
-reduced **plane-stress** system using the corresponding reduced constitutive
+`beta=alpha*(3*lambda+2*mu)`. Version 0.3 assembles a reduced plane-stress system using the corresponding reduced constitutive
 operator, a consistent mass matrix, and a monolithic Newmark/BE algorithm.
 The surviving source does not establish this numerical implementation,
 its timestep method, or its material heat-capacity reduction. Full historical

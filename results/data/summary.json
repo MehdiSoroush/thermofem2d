@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.8.1",
   "source_config": "examples/steady_plate.json",
   "nodes": 960,
   "element_type": "T3",
@@ -11,5 +11,5 @@
   "max_displacement_m": 0.0015439068122425725,
   "max_element_centroid_von_mises_Pa": 102165525.75632106,
   "analysis_type": "one-way thermal to quasi-static plane stress",
-  "validation_status": "analytical and manufactured-solution tests; original 2016 coupled outputs not recovered"
+  "validation_status": "Research computation; see documented verification scope and limitations."
 }

@@ -1,5 +1,6 @@
 {
   "scope": "experimental numerical diagnostic; not design validated",
+  "validation_status": "experimental; not independently design validated",
   "thermal_case": "pure conduction sudden 310 K left edge; 298 K right edge",
   "absolute_reference_temperature_K": 298,
   "final_time_s": 0.00016,
@@ -11,6 +12,5 @@
     "v07_monotone_thermal_comparison.csv",
     "v07_monotone_timestep_sensitivity.csv",
     "v07_monotone_coupled_displacement.csv"
-  ],
-  "validation_status": "experimental; not independently design validated"
+  ]
 }

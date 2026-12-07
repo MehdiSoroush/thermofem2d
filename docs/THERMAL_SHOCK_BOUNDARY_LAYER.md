@@ -53,7 +53,7 @@ d_{1\%}=2\operatorname{erfc}^{-1}(0.01)\sqrt{\kappa t}
 q_s''=7.39935\,\mathrm{MW/m^2}.
 \]
 
-This exact solution is a **local early-time benchmark** near the middle of the outer left edge, where the thermal penetration depth is negligible compared with the distance to the hole and other boundaries. It does **not** solve the actual finite two-dimensional holed geometry, and it does not validate elastic stresses. The formula is standard in semi-infinite transient heat conduction; see *Process Heat Transfer*, section on the semi-infinite solid (https://www.sciencedirect.com/book/monograph/9780123971951/process-heat-transfer).
+This exact solution is a **local early-time benchmark** near the middle of the outer left edge, where the thermal penetration depth is negligible compared with the distance to the hole and other boundaries. It does **not** solve the actual finite two-dimensional holed geometry, and it does not validate elastic stresses. The temperature and surface-flux expressions follow P. F. Mendez, [*Transient Conduction*](https://sites.ualberta.ca/~ccwj/Assets/Teaching/CHE314/7_Transient_conduction-Semi-infinite_solid/Handout/LaTeX/transient_conduction_semi-infinite_solid.pdf), University of Alberta, ChE 314, Section 3.1.1, equations (45) and (49).
 
 ## 3. Geometry-conforming boundary-layer refinement
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "thermofem2d"
-version = "0.8.0"
+version = "0.8.1"
 description = "Research FEM for perforated-plate thermal and thermoelastic analysis"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -17,7 +17,7 @@ dev = ["pytest>=7.4"]
 app = ["streamlit>=1.35"]
 
 [project.scripts]
-thermofem2d = "thermofem2d.cli:main"
+thermofem2d = "thermofem2d.cli:console_main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

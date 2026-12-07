@@ -5,23 +5,23 @@ spatial discretization unless a positive off-diagonal coupling would violate
 monotonicity; such couplings are cancelled by a symmetric graph-Laplacian
 correction. The heat-capacity matrix is row-sum lumped.
 
-For T6, ordinary six-node quadratic shape functions have ZERO integral at
+For T6, ordinary six-node quadratic shape functions have zero integral at
 corner nodes. Consequently, direct row-sum lumping is singular and cannot
 be used as a positivity-preserving scheme. A conforming 4x T3 subtriangle
-space on the actual T6 nodes is used for BOTH capacity and conductivity.
+space on the actual T6 nodes is used for both capacity and conductivity.
 It has a *different thermal trial space* and must not be represented as an
 unchanged quadratic T6 temperature solution.
 
 The graph correction is artificial diffusion. This is a first-order,
-energy-conserving (row sums zero), positivity-preserving reference, NOT a
-high-order flux-corrected transport scheme. It is restricted to isotropic
+energy-conserving (row sums zero), positivity-preserving reference distinct from
+high-order flux-corrected transport schemes. It is restricted to isotropic
 homogeneous heat conduction with no volumetric source or coupling feedback
 that would invalidate a thermal-only maximum principle.
 """
 from dataclasses import dataclass
 import numpy as np
 from scipy.sparse import coo_matrix, diags
-from .element import plotting_triangles
+from .element import plotting_triangles, has_curved_elements
 from .fem import assemble_thermal
 from .q4_reference import assemble_quad
 
@@ -38,6 +38,8 @@ class MonotoneThermal:
 
 def _linear_subtriangle_heat_matrices(mesh, mat):
     """P1 assembly on four subtriangles per affine T6; no T6 mass lumping."""
+    if mesh.elements.shape[1]!=6 or has_curved_elements(mesh):
+        raise ValueError('P1 subtriangle reference requires affine T6 geometry')
     tri=plotting_triangles(mesh)
     xyz=mesh.nodes
     n=len(xyz)
@@ -125,8 +127,8 @@ def assemble_subtriangle_thermal_coupling(mesh, mat):
     from .element import shape_and_gradients, strain_displacement
     from scipy.sparse import coo_matrix
 
-    if mesh.elements.shape[1]!=6:
-        raise ValueError('P2/P1 coupling requires a six-node triangle mesh')
+    if mesh.elements.shape[1]!=6 or has_curved_elements(mesh):
+        raise ValueError('P2/P1 coupling requires an affine six-node triangle mesh')
     dth=plane_stress_matrix(float(mat['E']),float(mat['nu'])) @ np.array(
         [float(mat['alpha']),float(mat['alpha']),0.]
     )

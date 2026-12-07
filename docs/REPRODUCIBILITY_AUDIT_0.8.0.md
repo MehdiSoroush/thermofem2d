@@ -1,16 +1,16 @@
 # v0.8 numerical-output reproducibility audit
 
-**Status:** Accepted with documented non-pixel-identical figures; this is not an external physics-validation certificate.  
+**Status:** Reproducibility demonstrated for selected outputs within documented tolerances, with four qualified graphical comparisons.  
 **Repository:** `MehdiSoroush/thermofem2d`  
 **Audited commit:** [merged PR #10, `ba29e63abb6d84fa267029ea3391ba9a348f4d32`](https://github.com/MehdiSoroush/thermofem2d/commit/ba29e63abb6d84fa267029ea3391ba9a348f4d32)  
 **Historical result comparison:** `6d4dcb000c321858ae6a4fb22582041896c7098f` → `91a1566a63172b37767a7412458748dd786c8641`  
-**Evidence basis:** recorded local audit terminal logs, generated JSON reports and a four-figure visual comparison reviewed during release preparation. This is a documented reproducibility check, not a third-party independent test.
+**Evidence basis:** execution logs, machine-readable comparison reports and visual inspection of four figures. The assessment concerns numerical-output reproducibility rather than independent physical validation.
 
 ## Method
 
-An audit utility cloned a disposable checkout at the **exact merged PR #10 commit**, removed 77 tracked numerical and image outputs **only inside the scratch copy**, and regenerated the data using the 12 commands from the repository's results-generation workflow. The 77 files comprised 73 outputs modified in the previous automated results commit and four Kirsch verification outputs introduced by PR #10. The user's working checkout, GitHub `main` and installed virtual environments were not modified by the audit.
+An isolated repository checkout at the audited commit was used to regenerate 77 tracked numerical and graphical outputs with the 12 commands specified in the results-generation workflow. The target files were removed from the isolated checkout before regeneration. The 77 files comprised 73 outputs modified in the previous automated results commit and four Kirsch verification outputs introduced by PR #10.
 
-**Local comparison environment:** Windows; CPython 3.14.10 (`science314`); NumPy 2.5.4; SciPy 1.18.1; Matplotlib 3.11.2; Pillow 13.0.0. The published results were produced in the repository's GitHub Actions workflow under a potentially different Python and plotting environment. Exact image bytes were not assumed to be portable.
+**Local comparison environment:** Windows; CPython 3.14.10; NumPy 2.5.4; SciPy 1.18.1; Matplotlib 3.11.2; Pillow 13.0.0. The published results were produced in the repository's GitHub Actions workflow under a potentially different Python and plotting environment. Exact image bytes were not assumed to be portable.
 
 ## Results
 
@@ -22,7 +22,7 @@ An audit utility cloned a disposable checkout at the **exact merged PR #10 commi
 | PNG images identical at pixel level | 42 / 46 | Pass |
 | PNG images nonidentical but visually reviewed | 4 / 46 | Qualified acceptance |
 
-The v2 strict comparison used `rtol=1e-8` and general `atol=1e-12`. Only heat-flux components were given a separate near-zero absolute tolerance `2e-11 W/m²`. The original strict comparison had flagged two heat-flux CSV files because reference values of order `1e-11 W/m²` regenerated as zero. The largest absolute differences recorded in those files were below `9e-10 W/m²`, on fields with representative nonzero fluxes of order `10^3 W/m²`. Allowing a near-zero tolerance is a reproducibility convention, **not** an accuracy bound for the continuum model.
+The refined structured-output comparison used `rtol=1e-8` and general `atol=1e-12`. Only heat-flux components were given a separate near-zero absolute tolerance `2e-11 W/m²`. The original strict comparison had flagged two heat-flux CSV files because reference values of order `1e-11 W/m²` regenerated as zero. The largest absolute differences recorded in those files were below `9e-10 W/m²`, on fields with representative nonzero fluxes of order `10^3 W/m²`. Allowing a near-zero tolerance is a reproducibility convention, **not** an accuracy bound for the continuum model.
 
 ## Four graphical differences
 
@@ -41,6 +41,4 @@ Near-machine-precision manufactured-field errors are numerical precision checks 
 
 The audit supports **reproducibility of the selected outputs at the audited commit within documented tolerances**. It does **not** demonstrate agreement against a matched external FEM solver, certify continuous stress maxima, prove curved-hole dynamic convergence, or validate thermal-shock material failure predictions. Original 2016 MATLAB model results were not recovered.
 
-**Final release-head qualification:** The repository's `main` advanced after PR #10 through an automated results-publishing commit that modified three generated verification outputs. This audit was pinned to `ba29e63`; final release CI and integrity checks must therefore be rerun at the reviewed release-candidate commit. The historical three-file change should be independently inspected if byte-level provenance of the final tag is required.
-
-The four image exceptions are documented rather than silently waived. No new scientific features or solver-code changes are implied by this audit record.
+**Release-head qualification:** An automated results-publishing commit following PR #10 modified three generated verification outputs. This regeneration audit applies to `ba29e63`, whereas v0.8.0 was released at `196a38e4b05e73ab7d2b8a97db16968706e9f670` on 19 November 2026. The [release-head CI workflow](https://github.com/MehdiSoroush/thermofem2d/actions/runs/44530688227) completed successfully. The regeneration audit was not repeated at the final tag; byte-level provenance of the three subsequent changes remains outside this assessment.

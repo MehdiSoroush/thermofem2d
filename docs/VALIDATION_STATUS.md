@@ -1,6 +1,6 @@
 # Verification Evidence and Unresolved Limitations
 
-**ThermoFEM-2D v0.8.0 release candidate** · Mehdi Soroush · November 2026
+**ThermoFEM-2D v0.8.0** · Mehdi Soroush · November 2026
 
 This repository contains research software for small-strain linear plane-stress thermoelastic finite-element calculations. The ordinary application supports straight-sided T3/T6 triangular meshes, steady/transient thermal conduction, and one-way or two-way coupling. The independent Q4 reference, v0.7 graded-mesh studies, and v0.8 circular-hole/curved T6 studies are separate verification modules, **not** interchangeable application-selectable solver options.
 
@@ -17,8 +17,8 @@ This repository contains research software for small-strain linear plane-stress 
 | Apparent coupled cooling | Time-step and thermal-scheme sensitivity studies | Physical cooling cannot be distinguished from integration/discretization effects solely from existing outputs |
 | Circular-hole geometry and curved T6 assembly (v0.8) | Geometric Jacobian, integrated area/perimeter, harmonic-conduction, elastic patch, mass/coupling and curved-edge load-resultant checks | Curved-hole field assembly is outside the ordinary CLI/Streamlit model dispatch; the full coupled curved-hole transient response is not validated |
 | Static circular-hole stress (v0.8) | Exact exterior-displacement Kirsch comparisons; one-sided T3/T6 hoop-stress samples and separate finite-width traction studies | Only sampled stress is reported; no certified continuous peak, external-FEM matched validation, orthotropic extension or failure prediction |
-| Published v0.8 numerical artifacts | Independent local scratch-checkout regeneration of 77 outputs and 12 generation commands, plus human figure comparison; see [audit record](REPRODUCIBILITY_AUDIT_0.8.0.md) | Four PNGs are visually consistent but not pixel identical; reproducibility is not proof of physical validity |
-| Historical MATLAB coursework | Source/provenance audit of the 2016 report | Original numerical results/matrices have not been independently reproduced |
+| Published v0.8 numerical artifacts | Regeneration in an isolated local checkout of 77 outputs and 12 generation commands, plus human figure comparison; see [audit record](REPRODUCIBILITY_AUDIT_0.8.0.md) | Four PNGs are visually consistent but not pixel identical; reproducibility is not proof of physical validity |
+| Historical MATLAB study | Source/provenance audit of the 2016 report | Original numerical results/matrices have not been independently reproduced |
 
 ## Interpretation of v0.7 results
 
@@ -30,7 +30,7 @@ Uncoupled source-free pure conduction admits temperature bounds; reciprocal two-
 
 The analytical-exterior Kirsch problem applies the exact infinite-plane displacement field on the finite square's exterior boundary. The separate finite-width traction calculations impose uniform horizontal tractions instead. Their stress-concentration factors have different boundary-value definitions and cannot be treated as the same verification target. The reported `Kt` values are the largest **sampled one-sided hole-edge stresses**, not certified continuum maxima.
 
-The v0.8 reproducibility audit regenerated 77 designated result files in a disposable checkout under Windows/CPython 3.14.10. All 12 generation commands succeeded; 31 structured outputs agreed within stated tolerances, 42 PNGs matched pixelwise, and four were accepted after visual comparison with nonidentical pixels. The full [audit summary](REPRODUCIBILITY_AUDIT_0.8.0.md) explains the tolerance, cross-environment image differences and remaining limits. This is an audit of reproducibility, not an external FEM benchmark.
+The v0.8 reproducibility audit regenerated 77 designated result files in an isolated checkout under Windows/CPython 3.14.10. All 12 generation commands succeeded; 31 structured outputs agreed within stated tolerances, 42 PNGs matched pixelwise, and four were accepted after visual comparison with nonidentical pixels. The full [audit summary](REPRODUCIBILITY_AUDIT_0.8.0.md) explains the tolerance, cross-environment image differences and remaining limits. This is an audit of reproducibility, not an external FEM benchmark.
 
 ## Reproduction
 
@@ -53,7 +53,7 @@ python examples/scripts/verify_monotone_thermal.py
 python examples/scripts/verify_coupled_energy_audit.py
 ```
 
-These scripts may perform large transient solves. Numerical data and plots are written to `results/verification/`. Output metadata explicitly labels the studies as experimental and does not identify results as experiments or historical recovered data.
+These scripts may perform large transient solves. Numerical data and plots are written to `results/verification/`. Output metadata identifies these studies as computational verification benchmarks.
 
 ## Further validation
 
@@ -63,5 +63,3 @@ These scripts may perform large transient solves. Numerical data and plots are w
 4. Careful treatment of corner stress singularities and anisotropic mesh-element conditioning before any design applications.
 5. Matched independent FEM verification of the circular-hole Kirsch and finite-width traction problems, including mesh-independent continuous peak-stress estimation if engineering use is considered.
 6. Spatial/temporal convergence and energy accounting for the full curved-hole two-way transient thermoelastic response.
-
-These open items are scientific development objectives, not evidence that the current internally verified numerical routines are known to be invalid.

@@ -2,13 +2,11 @@
 
 ## Scope and provenance
 
-This is a **new Python implementation** of classical linear, two-way thermoelasticity
-for a plate with an opening. It is informed by the 2016 coursework's classical coupled
-balance equations (manuscript equations 21–22 and its weak-form development through
-41), but it is **not** a byte-for-byte recovery of the incomplete 2016 MATLAB code or
-an independent reproduction of historical plots. The 2016 source uses a 3D isotropic
-Lamé representation; this version uses a *reduced plane-stress* constitutive model.
-The source report is not included in this public repository.
+This independently developed Python formulation describes classical linear, two-way thermoelasticity
+of a perforated plate. Its governing equations follow the 2016 study (equations 21–22
+and weak-form development through equation 41), with a reduced plane-stress
+constitutive model in place of the historical three-dimensional isotropic Lamé representation.
+The original MATLAB implementation and numerical results have not been reproduced.
 
 Available discretizations: conforming T3 and affine T6 triangles, identical shape
 functions for temperature and displacement but separate nodal unknown blocks.

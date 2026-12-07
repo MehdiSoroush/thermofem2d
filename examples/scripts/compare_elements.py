@@ -1,7 +1,7 @@
 """Reproducible T3/T6 comparison on the perforated-plate demonstration case.
 
-CAUTION: this is a sensitivity study, not an independent reference solution.
-Element-centroid peak stresses are *not* guaranteed mesh convergent.
+This study assesses cross-element sensitivity rather than independent solution accuracy.
+Convergence of sampled element-centroid peak stresses is not established.
 """
 import csv,copy,json,sys
 from pathlib import Path
