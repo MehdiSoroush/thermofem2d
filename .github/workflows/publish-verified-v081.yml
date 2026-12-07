@@ -1,0 +1,74 @@
+name: Publish verified v0.8.1
+on:
+  push:
+    branches: [maintenance/publish-v081]
+    paths:
+      - .github/workflows/publish-verified-v081.yml
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+concurrency:
+  group: publish-verified-v081
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'MehdiSoroush/thermofem2d' && github.ref == 'refs/heads/maintenance/publish-v081'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: MehdiSoroush/thermofem2d
+      TARGET: 5900e21367de321ef6ec73fc7edca86c3dccfd68
+      OLD_TAG: 9d2a970cf9054047370567388f1319d5af466a5f
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5900e21367de321ef6ec73fc7edca86c3dccfd68
+          persist-credentials: false
+      - name: Verify release ancestry and successful checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          gh api "repos/$REPO/commits/$GITHUB_SHA" | jq -e --arg target "$TARGET" '
+            (.parents | length) == 1 and .parents[0].sha == $target and
+            (.files | length) == 1 and .files[0].filename == ".github/workflows/publish-verified-v081.yml" and .files[0].status == "added"'
+          test "$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)" = "$TARGET"
+          gh api "repos/$REPO/pulls/17" | jq -e --arg target "$TARGET" '.merged == true and .merge_commit_sha == $target'
+          gh api "repos/$REPO/actions/runs/47785061550" | jq -e --arg target "$TARGET" '.head_sha == $target and .status == "completed" and .conclusion == "success" and .event == "push"'
+          gh api "repos/$REPO/actions/runs/47785061550/jobs" | jq -e '.total_count == 5 and all(.jobs[]; .status == "completed" and .conclusion == "success")'
+          test "$(gh api "repos/$REPO/git/ref/tags/v0.8.0" --jq .object.sha)" = "$OLD_TAG"
+          gh api "repos/$REPO/git/matching-refs/tags/v0.8.1" | jq -e 'all(.[]; .ref != "refs/tags/v0.8.1")'
+          gh api --paginate "repos/$REPO/releases?per_page=100" | jq -se 'add | all(.[]; .tag_name != "v0.8.1")'
+      - name: Prepare pinned public release notes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          import tomllib
+          from pathlib import Path
+          import re
+          root = Path.cwd()
+          target = os.environ["TARGET"]
+          assert tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"] == "0.8.1"
+          assert '__version__ = "0.8.1"' in (root / "src/thermofem2d/__init__.py").read_text()
+          notes = (root / "docs/RELEASE_NOTES_0.8.1.md").read_text()
+          notes = notes.replace("(INTEGRATED_VERIFICATION_0.8.1.md", f"(https://github.com/{os.environ['REPO']}/blob/{target}/docs/INTEGRATED_VERIFICATION_0.8.1.md")
+          notes += "\n## Release qualification\n\n"
+          notes += "The merged source tree matches the verified integration tree exactly. All five [post-merge verification jobs](https://github.com/MehdiSoroush/thermofem2d/actions/runs/47785061550) passed on the release commit.\n"
+          (Path(os.environ["RUNNER_TEMP"]) / "release-v081.md").write_text(notes, encoding="utf-8")
+          PY
+      - name: Publish exact verified commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)" = "$TARGET"
+          gh api --method POST "repos/$REPO/git/refs" -f ref=refs/tags/v0.8.1 -f sha="$TARGET" --jq .ref
+          test "$(gh api "repos/$REPO/git/ref/tags/v0.8.1" --jq .object.sha)" = "$TARGET"
+          gh release create v0.8.1 --repo "$REPO" --verify-tag --title "ThermoFEM-2D v0.8.1 — Numerical robustness and reproducibility" --notes-file "$RUNNER_TEMP/release-v081.md" --latest
+          gh api "repos/$REPO/releases/tags/v0.8.1" | jq -e '.tag_name == "v0.8.1" and .draft == false and .prerelease == false'
+          test "$(gh api "repos/$REPO/git/ref/tags/v0.8.1" --jq .object.sha)" = "$TARGET"
+          test "$(gh api "repos/$REPO/git/ref/tags/v0.8.0" --jq .object.sha)" = "$OLD_TAG"
+          echo "Published v0.8.1 at $TARGET"
